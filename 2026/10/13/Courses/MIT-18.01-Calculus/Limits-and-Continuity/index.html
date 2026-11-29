@@ -46,7 +46,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://b143kc47.github.io/blog/images/covers/schematics/mit-calculus.svg">
 <meta property="article:published_time" content="2026-10-13T09:45:55.000Z">
-<meta property="article:modified_time" content="2026-11-22T06:42:10.628Z">
+<meta property="article:modified_time" content="2026-11-29T13:00:02.144Z">
 <meta property="article:author" content="Lance Ko">
 <meta property="article:tag" content="Calculus">
 <meta property="article:tag" content="Real Analysis">
@@ -110,7 +110,7 @@
       
       
       <span aria-hidden="true">·</span>
-      <span>8 min read</span>
+      <span>9 min read</span>
       <span class="article-share-controls kp-share-inline">
         <button type="button" class="article-share" hidden>
           <span>Share</span>
@@ -184,6 +184,16 @@
                   <li class="outline-subsection"><a href="#%E6%8C%87%E6%95%B0%E5%87%BD%E6%95%B0%E7%9A%84%E5%AF%BC%E6%95%B0">指数函数的导数</a></li>
                 
                   <li class="outline-subsection"><a href="#e-%E7%9A%84%E5%AE%9A%E4%B9%89">$e$ 的定义</a></li>
+                
+                  <li><a href="#natural-logarithm%E7%9A%84%E5%AF%BC%E6%95%B0">natural logarithm的导数</a></li>
+                
+                  <li><a href="#exp-function-with-other-bases-%E7%9A%84%E5%AF%BC%E6%95%B0">exp function with other bases 的导数</a></li>
+                
+                  <li><a href="#Differentiation-methods-%E6%9C%89-moving-%E7%9A%84-x%E6%80%8E%E4%B9%88%E5%8A%9E">Differentiation methods 有 moving 的 x怎么办</a></li>
+                
+                  <li class="outline-subsection"><a href="#Method-1-Change-to-base-e">Method 1: Change to base e</a></li>
+                
+                  <li class="outline-subsection"><a href="#Method-2-Logarithmic-differentiation">Method 2: Logarithmic differentiation</a></li>
                 
               </ul>
             </nav>
@@ -474,6 +484,25 @@
 <p>M(a)就是ln(a)</p>
 <h3 id="e-的定义"><a href="#e-的定义" class="headerlink" title="$e$ 的定义"></a><span class="math-source">$e$</span> 的定义</h3><p>底数 <span class="math-source">$e$</span> 是使得 <span class="math-source">$M(e) &#x3D; \left. \frac{d}{dx} e^x \right\vert{}_{x&#x3D;0} &#x3D; 1$</span> 成立的唯一实数。因此：</p>
 <div class="math-source math-source--display">$$\frac{d}{dx} e^x &#x3D; e^x. \quad (4.43)$$</div>
+<h2 id="natural-logarithm的导数"><a href="#natural-logarithm的导数" class="headerlink" title="natural logarithm的导数"></a>natural logarithm的导数</h2><p><span class="math-source">$\frac{d}{dx} ln(x) &#x3D; \frac{1}{x}$</span></p>
+<h2 id="exp-function-with-other-bases-的导数"><a href="#exp-function-with-other-bases-的导数" class="headerlink" title="exp function with other bases 的导数"></a>exp function with other bases 的导数</h2><p><span class="math-source">$\frac{d}{dx}a^x &#x3D; a^x\times ln(a)$</span></p>
+<h2 id="Differentiation-methods-有-moving-的-x怎么办"><a href="#Differentiation-methods-有-moving-的-x怎么办" class="headerlink" title="Differentiation methods 有 moving 的 x怎么办"></a>Differentiation methods 有 moving 的 x怎么办</h2><h3 id="Method-1-Change-to-base-e"><a href="#Method-1-Change-to-base-e" class="headerlink" title="Method 1: Change to base e"></a>Method 1: Change to base e</h3><p>To calculate <span class="math-source">$\left(f(x)^{g(x)}\right)&#39;$</span>,</p>
+<ul>
+<li>first change base <span class="math-source">$f(x)^{g(x)} &#x3D; e^{g(x) \ln f(x)}$</span>,</li>
+<li>then differentiate using the chain rule, and the derivatives of the exponential and natural logarithm functions.</li>
+</ul>
+<p>其实也就是直接使用 <span class="math-source">$e^{g(x) \ln f(x)}$</span> 直接拆出来</p>
+<h3 id="Method-2-Logarithmic-differentiation"><a href="#Method-2-Logarithmic-differentiation" class="headerlink" title="Method 2: Logarithmic differentiation"></a>Method 2: Logarithmic differentiation</h3><p>To calculate <span class="math-source">$u&#39;$</span>,</p>
+<ul>
+<li><p>first calculate <span class="math-source">$(\ln(u))&#39;$</span>,</p>
+</li>
+<li><p>then use the formula</p>
+<div class="math-source math-source--display">$$
+\frac{u&#39;}{u} &#x3D; (\ln(u))&#39;
+$$</div>
+<p>and solve for <span class="math-source">$u&#39;$</span>.</p>
+</li>
+</ul>
 </div>
         
 
