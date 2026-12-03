@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>From Zero to Hero Quant and Trade · Lance Ko blog</title>
+  <meta name="description" content="Research notes by Lance Ko on LLM agents, AI security, quantitative alpha mining, continual learning, and mathematical foundations.">
+  <meta name="author" content="Lance Ko">
+  <meta name="theme-color" content="#fdfdfd">
+  <meta name="color-scheme" content="light dark">
+  <script>try { const choice = localStorage.getItem('blackcat-theme-v2'); document.documentElement.dataset.theme = (choice === 'dark' || choice === 'light') ? choice : 'light'; } catch (_) { document.documentElement.dataset.theme = 'light'; }</script>
+  <link rel="canonical" href="https://b143kc47.github.io/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/index.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+  <link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/geist-mono:vf@5.3.0/latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/blog/css/style.css?v=reader-7">
+  <link rel="stylesheet" href="/blog/css/covers.css?v=reader-14">
+  <link rel="stylesheet" href="/blog/css/appearance.css?v=20261023-1">
+  <link rel="stylesheet" href="/blog/css/topics.css?v=20261009-3">
+  <link rel="stylesheet" href="/blog/css/outline.css?v=20261009-2">
+  <link rel="stylesheet" href="/blog/css/article-footer.css?v=20261009-2">
+  <link rel="stylesheet" href="/blog/css/article-hero.css?v=20261009-2">
+  <link rel="stylesheet" href="/blog/css/polish.css?v=20261023-1">
+  <link rel="stylesheet" href="/blog/css/academic.css?v=20261119-3">
+  
+  
+  
+    <meta name="citation_title" content="From Zero to Hero Quant and Trade">
+    <meta name="citation_author" content="Ko, Lance">
+    <meta name="citation_author_orcid" content="0009-0002-7298-8196">
+    <meta name="citation_publication_date" content="2026/12/03">
+    <meta name="citation_journal_title" content="Lance Ko blog">
+    <meta name="citation_public_url" content="https://b143kc47.github.io/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/">
+    
+  
+  
+  <link rel="icon" href="/blog/github-avatar.png?v=20261119">
+  <link rel="apple-touch-icon" href="/blog/github-avatar.png?v=20261119">
+  <meta name="description" content="From Zero to Hero Quant and Trade 从零到一 量化与交易L1.01 — Alpha 与 Beta假设你开发了一个交易系统，运行一年后赚了 30%。 你是一个优秀的量化研究员吗？ 不一定。 假设同一年：    Object Annual Return    Trading Strategy +30%   Market Index +40%   你虽然赚钱了，但并不意味">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From Zero to Hero Quant and Trade">
+<meta property="og:url" content="https://b143kc47.github.io/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/index.html">
+<meta property="og:site_name" content="Lance Ko blog">
+<meta property="og:description" content="From Zero to Hero Quant and Trade 从零到一 量化与交易L1.01 — Alpha 与 Beta假设你开发了一个交易系统，运行一年后赚了 30%。 你是一个优秀的量化研究员吗？ 不一定。 假设同一年：    Object Annual Return    Trading Strategy +30%   Market Index +40%   你虽然赚钱了，但并不意味">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://b143kc47.github.io/blog/github-avatar.png">
+<meta property="article:published_time" content="2026-12-03T10:25:41.000Z">
+<meta property="article:modified_time" content="2026-12-03T10:32:07.335Z">
+<meta property="article:author" content="Lance Ko">
+<meta property="article:tag" content="Lance Ko, KO Ho Tin, B143KC47, blog, LLM agents, alpha mining, continual learning, computer vision">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://b143kc47.github.io/blog/github-avatar.png">
+<!-- hexo injector head_end start --><script>window.MathJax = {"loader":{"load":["[tex]/cancel"]},"tex":{"packages":{"[+]":["cancel"]},"inlineMath":[["$","$"],["\\(","\\)"]],"displayMath":[["$$","$$"],["\\[","\\]"]],"processEscapes":true,"tags":"ams"},"options":{"skipHtmlTags":["script","noscript","style","textarea","pre","code"],"enableMenu":false}};</script>
+<script async id="mathjax-cdn-script" src="/blog/vendor/mathjax/tex-chtml.js?v=3.2.2"></script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to writing</a>
+    <header class="site-bar">
+  <div class="site-bar-inner">
+    <a class="brand" href="/blog/">Lance Ko blog</a>
+    <nav class="site-nav" aria-label="Primary">
+      
+        
+        <a class="nav-link" href="/blog/">Notes</a>
+      
+        
+        <a class="nav-link" href="/blog/series/">Series</a>
+      
+        
+        <a class="nav-link" href="/blog/about/">About</a>
+      
+        
+        <a class="nav-link" href="/blog/search/">Search</a>
+      
+    <button type="button" class="theme-toggle" aria-label="切换到白色主题" aria-pressed="false" hidden>
+      <svg class="theme-icon--light" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6 5 5M15 15l1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4"/></svg>
+      <svg class="theme-icon--dark" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M17 12A7.5 7.5 0 0 1 8 3a7.5 7.5 0 1 0 9 9Z"/></svg>
+      <span class="theme-toggle-label sr-only">白色主题</span>
+    </button>
+    </nav>
+  </div>
+</header>
+
+    <div class="page">
+      
+
+
+
+<main id="main">
+  <article class="post">
+    
+<header class="post-hero article-hero kp-post-hero">
+  <div class="post-head kp-post-header">
+    <h1 class="post-title">From Zero to Hero Quant and Trade</h1>
+    <div class="kp-article-meta">
+      <time datetime="2026-12-03T10:25:41.000Z">Dec 3, 2026</time>
+      
+        <span aria-hidden="true">·</span>
+        
+          <a href="/blog/categories/Trade-and-quant/">Trade and quant</a>
+        
+      
+      
+      
+      <span aria-hidden="true">·</span>
+      <span>4 min read</span>
+      <span class="article-share-controls kp-share-inline">
+        <button type="button" class="article-share" hidden>
+          <span>Share</span>
+        </button>
+        
+        <span class="article-share-status" role="status" aria-live="polite" aria-atomic="true"></span>
+      </span>
+    </div>
+    <div class="article-share-manual" hidden>
+      <input class="article-share-link" type="text" readonly aria-label="文章链接，选择后复制">
+      <button class="article-share-dismiss" type="button" aria-label="关闭链接"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    </div>
+  </div>
+</header>
+
+
+    <div class="post-reading-layout has-outline">
+      
+        <aside class="article-outline" aria-label="目录">
+          <div class="outline-panel">
+            <div class="outline-controls">
+              <button type="button" class="outline-close" aria-label="关闭目录" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+            </div>
+            <nav aria-label="目录">
+              <ul>
+                
+                  <li><a href="#L1-01-%E2%80%94-Alpha-%E4%B8%8E-Beta">L1.01 — Alpha 与 Beta</a></li>
+                
+              </ul>
+            </nav>
+          </div>
+        </aside>
+      
+      <div class="post-reading-content">
+        
+          <div class="outline-mobile-bar" hidden><button type="button" class="outline-toggle" aria-label="打开目录" aria-haspopup="dialog" aria-controls="article-outline-dialog" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h1M3 10h1M3 15h1"/></svg><span>Contents</span></button></div>
+        
+        
+
+        <div class="prose"><h2 id="L1-01-—-Alpha-与-Beta"><a href="#L1-01-—-Alpha-与-Beta" class="headerlink" title="L1.01 — Alpha 与 Beta"></a>L1.01 — Alpha 与 Beta</h2><p>假设你开发了一个交易系统，运行一年后赚了 30%。</p>
+<p>你是一个优秀的量化研究员吗？</p>
+<p>不一定。</p>
+<p>假设同一年：</p>
+<div class="table-scroll" data-columns="2" style="--table-columns:2"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th align="right">Annual Return</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trading Strategy</td>
+<td align="right">+30%</td>
+</tr>
+<tr>
+<td>Market Index</td>
+<td align="right">+40%</td>
+</tr>
+</tbody></table></div>
+<p>你虽然赚钱了，但并不意味着你的策略拥有真正的交易优势。</p>
+<p>反过来，假设市场下跌了 30%，而你的策略只亏损了 5%，你的策略反而可能具有研究价值。</p>
+<p>因此，量化研究的第一步，就是理解：</p>
+<p>你的收益究竟来自承担市场风险，还是来自策略本身的能力？</p>
+<p>这就是我们研究 Alpha 和 Beta 的原因。</p>
+<ol start="2">
+<li>什么是 Beta（β）？</li>
+</ol>
+<p>Beta measures the sensitivity of an asset&#39;s returns to market returns.</p>
+<p>Beta 衡量资产或策略收益率对市场收益率的敏感程度。 </p>
+<p>为了方便理解，暂时假设无风险利率为零，并忽略 Alpha 和随机扰动。 </p>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th align="right">Beta (β)</th>
+<th align="right">Market +10%</th>
+<th align="right">Market -10%</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">2.0</td>
+<td align="right">+20%</td>
+<td align="right">-20%</td>
+</tr>
+<tr>
+<td align="right">1.5</td>
+<td align="right">+15%</td>
+<td align="right">-15%</td>
+</tr>
+<tr>
+<td align="right">1.0</td>
+<td align="right">+10%</td>
+<td align="right">-10%</td>
+</tr>
+<tr>
+<td align="right">0.5</td>
+<td align="right">+5%</td>
+<td align="right">-5%</td>
+</tr>
+<tr>
+<td align="right">0.0</td>
+<td align="right">0%</td>
+<td align="right">0%</td>
+</tr>
+<tr>
+<td align="right">-1.0</td>
+<td align="right">-10%</td>
+<td align="right">+10%</td>
+</tr>
+</tbody></table></div>
+<p><img src="/blog/2026/12/03/Trade and quant/From Zero to Hero Quant and Trade/download.svg" alt=""></p>
+<p>Beta 的公式</p>
+<p>$<br>\boxed{\beta&#x3D;\frac{\operatorname{Cov}(R_i,R_m)}<br>{\operatorname{Var}(R_m)}}<br>$</p>
+<p>其中：</p>
+<ul>
+<li><span class="math-source">$R_i$</span>：资产或策略收益率。</li>
+<li><span class="math-source">$R_m$</span>：市场收益率。</li>
+<li>Cov：Covariance（协方差）。</li>
+<li>Var：Variance（方差）。</li>
+</ul>
+<p>先理解一下beta的经济意义: </p>
+<p>Beta 不等于总风险，也不等于杠杆。 一个 Beta 为零的策略仍然可能具有极高的风险，甚至破产。</p>
+<ol start="3">
+<li>什么是 Alpha（α）？</li>
+</ol>
+<p>Alpha measures the return that cannot be explained by the specified risk-factor model.</p>
+<p>Alpha 是无法被指定风险因子模型解释的系统性超额收益。</p>
+<p>我们先学习最简单的单因子市场模型：</p>
+<p>$<br>\boxed{R_i&#x3D;\alpha+\beta R_m+\varepsilon}<br>$</p>
+<p>其中 <span class="math-source">$\varepsilon$</span> 是随机扰动（Residual &#x2F; Error Term）。</p>
+<p>暂时假设无风险利率为零。</p>
+<ol start="4">
+<li>Risk-free Rate（无风险利率）</li>
+</ol>
+<p> The risk-free rate is the theoretical rate of return on an investment with no risk of financial loss over a specified period.</p>
+<p>无风险利率是指在给定期限内，不承担投资损失风险所能够获得的理论收益率。</p>
+<p>假设的投资选项:</p>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Investment</th>
+<th align="right">Annual Return</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cash</td>
+<td align="right">0%</td>
+<td>No nominal price fluctuation</td>
+</tr>
+<tr>
+<td>Risk-free Asset</td>
+<td align="right">4%</td>
+<td>Theoretically risk-free</td>
+</tr>
+<tr>
+<td>Stocks</td>
+<td align="right">Uncertain</td>
+<td>Risk of loss</td>
+</tr>
+</tbody></table></div>
+<p>为什么需要这个东西 就是一个最基础的baseline 例如假如我投资每个月亏1% 那还不如放在短期国库券的无风险投资呢 (没有理论的无风险 只不过近似)</p>
+<p>可以看出经济学中的 opportunity cost 也就是 当你作出一个选择时，所放弃的最佳替代选择的价值。 </p>
+<p>也就是我选择我那个策略 其实也就放弃了 无风险投资这个基线 如果这个价值最高 就是我的opprtunity cost.</p>
+<ol start="5">
+<li>Excess Return（超额收益率）</li>
+</ol>
+<div class="math-source math-source--display">$$
+R_{\text{excess}} &#x3D; R_i - R_f
+$$</div>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th align="right">Strategy Return</th>
+<th align="right">Risk-free Rate</th>
+<th align="right">Excess Return</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">20%</td>
+<td align="right">4%</td>
+<td align="right">16%</td>
+</tr>
+<tr>
+<td align="right">10%</td>
+<td align="right">4%</td>
+<td align="right">6%</td>
+</tr>
+<tr>
+<td align="right">4%</td>
+<td align="right">4%</td>
+<td align="right">0%</td>
+</tr>
+<tr>
+<td align="right">2%</td>
+<td align="right">4%</td>
+<td align="right">-2%</td>
+</tr>
+<tr>
+<td align="right">-10%</td>
+<td align="right">4%</td>
+<td align="right">-14%</td>
+</tr>
+</tbody></table></div>
+<p>Excess Return 不一定是 Alpha，因为它尚未扣除承担市场风险所带来的收益</p>
+<ol start="6">
+<li>Market Risk Premium（市场风险溢价）</li>
+</ol>
+<p>Definition<br>A risk premium is the additional expected return required by investors for bearing risk instead of holding a risk-free asset.</p>
+<p>风险溢价是投资者为了承担额外风险，而相对于持有无风险资产所要求的额外预期收益。</p>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Asset</th>
+<th align="right">Expected Annual Return</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Risk-free Asset</td>
+<td align="right">4%</td>
+<td>Risk-free</td>
+</tr>
+<tr>
+<td>Asset A</td>
+<td align="right">4%</td>
+<td>High Risk</td>
+</tr>
+<tr>
+<td>Asset B</td>
+<td align="right">10%</td>
+<td>High Risk</td>
+</tr>
+</tbody></table></div>
+<p>假设没有其他收益或对冲价值，对于风险厌恶的投资者而言，为什么要选择 Asset A？</p>
+<p>明明不承担风险也能获得 4% 的收益，那么承担额外风险就应该获得一定的预期回报作为补偿。</p>
+<p>这个补偿就是 Risk Premium（风险溢价）。</p>
+<p>Market Risk Premium 的公式</p>
+<div class="math-source math-source--display">$$
+\boxed{\text{MRP}&#x3D;E[R_m]-R_f}
+$$</div>
+<p>其中：</p>
+<ul>
+<li><span class="math-source">$E[R_m]$</span>：Expected Market Return，市场预期收益率。</li>
+<li><span class="math-source">$R_f$</span>：Risk-free Rate，无风险利率。</li>
+<li>MRP：Market Risk Premium，市场风险溢价。</li>
+<li><span class="math-source">$E[\cdot]$</span>：Expected Value，数学期望。</li>
+</ul>
+<p>风险溢价是一种预期风险补偿，而不是保证获得的收益。</p>
+<p>承担更多风险，并不意味着一定能赚更多的钱。某些风险甚至没有相应的风险补偿。</p>
+<p><span class="math-source">$R_m-R_f$</span> 是市场实际实现的超额收益，而 <span class="math-source">$E[R_m]-R_f$</span> 是预期市场风险溢价</p>
+<ol start="7">
+<li>Complete Market Model（完整市场模型）</li>
+</ol>
+<p>之前我们学习的简化模型是：</p>
+<p>$<br>R_i&#x3D;\alpha+\beta R_m+\varepsilon<br>$</p>
+<p>如果我们把risk-free rate 加入模型</p>
+<div class="math-source math-source--display">$$
+\boxed{R_i-R_f&#x3D;\alpha+\beta(R_m-R_f)+\varepsilon}
+$$</div>
+<div class="math-source math-source--display">$$
+\boxed{R_i&#x3D;R_f+\beta(R_m-R_f)+\alpha+\varepsilon}
+$$</div>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Formula</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Risk-free Return</td>
+<td><span class="math-source">$R_f$</span></td>
+<td>无风险基础收益</td>
+</tr>
+<tr>
+<td>Market Exposure</td>
+<td><span class="math-source">$\beta(R_m-R_f)$</span></td>
+<td>市场风险暴露带来的收益</td>
+</tr>
+<tr>
+<td>Alpha</td>
+<td><span class="math-source">$\alpha$</span></td>
+<td>模型未解释的系统性超额收益</td>
+</tr>
+<tr>
+<td>Error Term</td>
+<td><span class="math-source">$\varepsilon$</span></td>
+<td>随机扰动</td>
+</tr>
+</tbody></table></div>
+<p>这种将收益拆分成不同来源的方法叫作 Return Attribution（收益归因）</p>
+<ol start="8">
+<li>Excess Return vs Alpha</li>
+</ol>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th align="right">Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Absolute Return</td>
+<td><span class="math-source">$R_i$</span></td>
+<td align="right">30%</td>
+</tr>
+<tr>
+<td>Excess Return over Risk-free Rate</td>
+<td><span class="math-source">$R_i-R_f$</span></td>
+<td align="right">26%</td>
+</tr>
+<tr>
+<td>Risk-adjusted Unexplained Return</td>
+<td><span class="math-source">$R_i-R_f-\beta(R_m-R_f)$</span></td>
+<td align="right">2%</td>
+</tr>
+</tbody></table></div>
+</div>
+        
+
+        
+<section
+  class="article-comments"
+  id="comments"
+  aria-labelledby="comments-heading"
+  data-comments-provider="disqus"
+  data-comments-shortname="ko-ho-tin-blog"
+  data-comments-url="https://b143kc47.github.io/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/"
+  data-comments-identifier="/2026/12/03/Trade and quant/From Zero to Hero Quant and Trade/"
+  data-comments-title="From Zero to Hero Quant and Trade"
+  data-comments-repo="B143KC47/blog"
+  data-comments-issue-term="pathname"
+  data-comments-label="comment"
+  data-comments-repo-id=""
+  data-comments-category="General"
+  data-comments-category-id=""
+>
+  
+    <h2 class="sr-only" id="comments-heading">Comments</h2>
+  
+  <div class="article-comments-thread" data-comments-mount>
+    
+      <div id="disqus_thread"></div>
+    
+    <noscript>Please enable JavaScript to view the <a target="_blank" href="https://disqus.com/?ref_noscript" rel="nofollow noopener">comments powered by Disqus.</a></noscript>
+  </div>
+</section>
+
+
+
+        
+        
+          <section class="keep-reading kp-related" aria-labelledby="keep-reading-heading">
+            <div class="keep-head">
+              <h2 id="keep-reading-heading">Related Notes</h2>
+              <a class="keep-all" href="/blog/series/">All series →</a>
+            </div>
+            <ul class="kp-related-list">
+              
+                
+                <li>
+                  <time datetime="2026-12-03T09:44:25.000Z">2026-12-03</time>
+                  <a href="/blog/2026/12/03/Trade%20and%20quant/evidence/quant-foundations/"></a>
+                  <span class="muted">Trade and quant</span>
+                </li>
+              
+                
+                <li>
+                  <time datetime="2026-11-26T13:56:35.000Z">2026-11-26</time>
+                  <a href="/blog/2026/11/26/Leetcode/00-Foundations/01-%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%8C%83%E5%9B%B4%E5%8F%8D%E6%8E%A8/">01-时间复杂度与数据范围反推</a>
+                  <span class="muted">Leetcode</span>
+                </li>
+              
+                
+                <li>
+                  <time datetime="2026-11-26T13:45:16.000Z">2026-11-26</time>
+                  <a href="/blog/2026/11/26/Leetcode/learning-state/phase0-foundations/"></a>
+                  <span class="muted">Leetcode</span>
+                </li>
+              
+            </ul>
+          </section>
+        
+      </div>
+    </div>
+
+    
+<footer class="article-info" aria-label="Article information">
+  <div class="article-info-inner">
+    <ul class="article-info-topics" aria-label="Year and topics">
+      <li><a class="article-info-chip" href="/blog/archives/2026/">2026</a></li>
+      
+      
+        <li><a class="article-info-chip" href="/blog/categories/Trade-and-quant/">Trade and quant</a></li>
+      
+    </ul>
+    <div class="article-info-author">
+      <p class="article-info-label">Author</p>
+      <div class="article-info-author-row">
+        
+          <a class="article-info-name" href="/blog/about/" rel="author">Lance Ko</a>
+        
+        
+          <a class="article-info-orcid" href="https://orcid.org/0009-0002-7298-8196" target="_blank" rel="me noopener noreferrer">ORCID 0009-0002-7298-8196</a>
+        
+      </div>
+    </div>
+    
+      <details class="fold article-cite-fold">
+        <summary>Cite this note (BibTeX)</summary>
+        <div class="fold-body">
+          <pre class="literal-block literal-block--code"><code>@misc{ko2026from,
+  author       = {Ko, Lance},
+  title        = {{From Zero to Hero Quant and Trade}},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Lance Ko blog},
+  note         = {ORCID: 0009-0002-7298-8196},
+  url          = {https://b143kc47.github.io/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/}
+}</code></pre>
+        </div>
+      </details>
+    
+    
+  </div>
+</footer>
+
+  </article>
+</main>
+
+
+    </div>
+    <footer class="site-foot">
+  <div class="measure kp-measure kp-foot-inner">
+    <span class="kp-foot-author">Lance Ko</span>
+    <nav class="kp-foot-links" aria-label="Links">
+      
+        <a href="https://b143kc47.github.io" target="_blank" rel="me noopener noreferrer">Homepage ↗</a>
+      
+      <a href="https://github.com/B143KC47" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://scholar.google.com/scholar?q=%22Ho+Tin+Ko%22" target="_blank" rel="noopener noreferrer">Scholar</a>
+      
+        <a href="https://orcid.org/0009-0002-7298-8196" target="_blank" rel="me noopener noreferrer">ORCID</a>
+      
+      <a href="mailto:s20200057@ylmass.edu.hk">Email</a>
+    </nav>
+  </div>
+</footer>
+
+    <script src="/blog/js/covers.js?v=reader-10"></script>
+    <script src="/blog/js/reading.js?v=reader-3"></script>
+    <script src="/blog/js/main.js?v=20261119-3"></script>
+    <script src="/blog/js/appearance.js?v=20261119-2"></script>
+    <script src="/blog/js/topics.js?v=20261009-1"></script>
+    <script src="/blog/js/outline.js?v=20261009-3"></script>
+    <script src="/blog/js/article-share.js?v=20261009-2"></script>
+    <script src="/blog/js/comments.js?v=20261119-5" defer></script>
+    
+    
+  </body>
+</html>
