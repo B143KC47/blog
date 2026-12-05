@@ -46,7 +46,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://b143kc47.github.io/blog/github-avatar.png">
 <meta property="article:published_time" content="2026-12-03T10:25:41.000Z">
-<meta property="article:modified_time" content="2026-12-03T10:32:07.335Z">
+<meta property="article:modified_time" content="2026-12-05T11:34:52.188Z">
 <meta property="article:author" content="Lance Ko">
 <meta property="article:tag" content="Lance Ko, KO Ho Tin, B143KC47, blog, LLM agents, alpha mining, continual learning, computer vision">
 <meta name="twitter:card" content="summary">
@@ -104,7 +104,7 @@
       
       
       <span aria-hidden="true">·</span>
-      <span>4 min read</span>
+      <span>9 min read</span>
       <span class="article-share-controls kp-share-inline">
         <button type="button" class="article-share" hidden>
           <span>Share</span>
@@ -133,6 +133,48 @@
                 
                   <li><a href="#L1-01-%E2%80%94-Alpha-%E4%B8%8E-Beta">L1.01 — Alpha 与 Beta</a></li>
                 
+                  <li class="outline-subsection"><a href="#2-%E4%BB%80%E4%B9%88%E6%98%AF-Beta%EF%BC%88%CE%B2%EF%BC%89%EF%BC%9F">2. 什么是 Beta（β）？</a></li>
+                
+                  <li class="outline-subsection"><a href="#3-%E4%BB%80%E4%B9%88%E6%98%AF-Alpha%EF%BC%88%CE%B1%EF%BC%89%EF%BC%9F">3. 什么是 Alpha（α）？</a></li>
+                
+                  <li class="outline-subsection"><a href="#4-Risk-free-Rate%EF%BC%88%E6%97%A0%E9%A3%8E%E9%99%A9%E5%88%A9%E7%8E%87%EF%BC%89">4. Risk-free Rate（无风险利率）</a></li>
+                
+                  <li class="outline-subsection"><a href="#5-Excess-Return%EF%BC%88%E8%B6%85%E9%A2%9D%E6%94%B6%E7%9B%8A%E7%8E%87%EF%BC%89">5. Excess Return（超额收益率）</a></li>
+                
+                  <li class="outline-subsection"><a href="#6-Market-Risk-Premium%EF%BC%88%E5%B8%82%E5%9C%BA%E9%A3%8E%E9%99%A9%E6%BA%A2%E4%BB%B7%EF%BC%89">6. Market Risk Premium（市场风险溢价）</a></li>
+                
+                  <li class="outline-subsection"><a href="#7-Complete-Market-Model%EF%BC%88%E5%AE%8C%E6%95%B4%E5%B8%82%E5%9C%BA%E6%A8%A1%E5%9E%8B%EF%BC%89">7. Complete Market Model（完整市场模型）</a></li>
+                
+                  <li class="outline-subsection"><a href="#8-Excess-Return-vs-Alpha">8. Excess Return vs Alpha</a></li>
+                
+                  <li><a href="#L1-02-%E2%80%94-Edge%EF%BC%88%E4%BA%A4%E6%98%93%E4%BC%98%E5%8A%BF%EF%BC%89">L1.02 — Edge（交易优势）</a></li>
+                
+                  <li class="outline-subsection"><a href="#1-Definition%EF%BC%88%E5%AE%9A%E4%B9%89%EF%BC%89">1. Definition（定义）</a></li>
+                
+                  <li><a href="#L1-03-%E2%80%94-Expected-Value%EF%BC%88%E6%95%B0%E5%AD%A6%E6%9C%9F%E6%9C%9B%EF%BC%89">L1.03 — Expected Value（数学期望）</a></li>
+                
+                  <li class="outline-subsection"><a href="#1-Definition%EF%BC%88%E5%AE%9A%E4%B9%89%EF%BC%89-1">1. Definition（定义）</a></li>
+                
+                  <li class="outline-subsection"><a href="#2-Expected-Value-vs-Sample-Mean">2. Expected Value vs Sample Mean</a></li>
+                
+                  <li class="outline-subsection"><a href="#Linearity-of-Expectation%EF%BC%88%E6%9C%9F%E6%9C%9B%E7%9A%84%E7%BA%BF%E6%80%A7%E6%80%A7%E8%B4%A8%EF%BC%89">Linearity of Expectation（期望的线性性质）</a></li>
+                
+                  <li class="outline-subsection"><a href="#Break-even-Win-Rate%EF%BC%88%E7%9B%88%E4%BA%8F%E5%B9%B3%E8%A1%A1%E8%83%9C%E7%8E%87%EF%BC%89">Break-even Win Rate（盈亏平衡胜率）</a></li>
+                
+                  <li><a href="#L1-04-%E2%80%94-PnL-Return%EF%BC%88%E7%9B%88%E4%BA%8F%E4%B8%8E%E6%94%B6%E7%9B%8A%E7%8E%87%EF%BC%89">L1.04 — PnL &amp; Return（盈亏与收益率）</a></li>
+                
+                  <li class="outline-subsection"><a href="#1-PnL%EF%BC%88Profit-and-Loss%EF%BC%89">1. PnL（Profit and Loss）</a></li>
+                
+                  <li class="outline-subsection"><a href="#2-Return%EF%BC%88%E6%94%B6%E7%9B%8A%E7%8E%87%EF%BC%89">2. Return（收益率）</a></li>
+                
+                  <li class="outline-subsection"><a href="#Equity-Curve%EF%BC%88%E8%B4%A6%E6%88%B7%E5%87%80%E5%80%BC%E6%9B%B2%E7%BA%BF%EF%BC%89">Equity Curve（账户净值曲线）</a></li>
+                
+                  <li><a href="#L1-05-%E2%80%94-Cumulative-Return%EF%BC%88%E7%B4%AF%E8%AE%A1%E6%94%B6%E7%9B%8A%E7%8E%87%EF%BC%89">L1.05 — Cumulative Return（累计收益率）</a></li>
+                
+                  <li class="outline-subsection"><a href="#Recovery-Return%EF%BC%88%E5%9B%9E%E6%9C%AC%E6%89%80%E9%9C%80%E6%94%B6%E7%9B%8A%E7%8E%87%EF%BC%89">Recovery Return（回本所需收益率）</a></li>
+                
+                  <li class="outline-subsection"><a href="#Expected-Profit-vs-Wealth-Growth%EF%BC%88%E9%A2%84%E6%9C%9F%E5%88%A9%E6%B6%A6%E4%B8%8E%E8%B5%84%E6%9C%AC%E5%A2%9E%E9%95%BF%EF%BC%89">Expected Profit vs Wealth Growth（预期利润与资本增长）</a></li>
+                
               </ul>
             </nav>
           </div>
@@ -144,9 +186,9 @@
         
         
 
-        <div class="prose"><h2 id="L1-01-—-Alpha-与-Beta"><a href="#L1-01-—-Alpha-与-Beta" class="headerlink" title="L1.01 — Alpha 与 Beta"></a>L1.01 — Alpha 与 Beta</h2><p>假设你开发了一个交易系统，运行一年后赚了 30%。</p>
-<p>你是一个优秀的量化研究员吗？</p>
-<p>不一定。</p>
+        <div class="prose"><h2 id="L1-01-—-Alpha-与-Beta"><a href="#L1-01-—-Alpha-与-Beta" class="headerlink" title="L1.01 — Alpha 与 Beta"></a>L1.01 — Alpha 与 Beta</h2><p>假设你开发了一个交易系统，运行一年后赚了 <strong>30%</strong>。</p>
+<p><strong>你是一个优秀的量化研究员吗？</strong></p>
+<p><strong>不一定。</strong></p>
 <p>假设同一年：</p>
 <div class="table-scroll" data-columns="2" style="--table-columns:2"><table>
 <thead>
@@ -165,15 +207,17 @@
 </tr>
 </tbody></table></div>
 <p>你虽然赚钱了，但并不意味着你的策略拥有真正的交易优势。</p>
-<p>反过来，假设市场下跌了 30%，而你的策略只亏损了 5%，你的策略反而可能具有研究价值。</p>
+<p>反过来，假设市场下跌了 <strong>30%</strong>，而你的策略只亏损了 <strong>5%</strong>，你的策略反而可能具有研究价值。</p>
 <p>因此，量化研究的第一步，就是理解：</p>
-<p>你的收益究竟来自承担市场风险，还是来自策略本身的能力？</p>
-<p>这就是我们研究 Alpha 和 Beta 的原因。</p>
-<ol start="2">
-<li>什么是 Beta（β）？</li>
-</ol>
-<p>Beta measures the sensitivity of an asset&#39;s returns to market returns.</p>
-<p>Beta 衡量资产或策略收益率对市场收益率的敏感程度。 </p>
+<blockquote>
+<p><strong>你的收益究竟来自承担市场风险，还是来自策略本身的能力？</strong></p>
+</blockquote>
+<p>这就是我们研究 <strong>Alpha</strong> 和 <strong>Beta</strong> 的原因。</p>
+<hr>
+<h3 id="2-什么是-Beta（β）？"><a href="#2-什么是-Beta（β）？" class="headerlink" title="2. 什么是 Beta（β）？"></a>2. 什么是 Beta（β）？</h3><blockquote>
+<p><em>Beta measures the sensitivity of an asset&#39;s returns to market returns.</em></p>
+<p><strong>Beta 衡量资产或策略收益率对市场收益率的敏感程度。</strong></p>
+</blockquote>
 <p>为了方便理解，暂时假设无风险利率为零，并忽略 Alpha 和随机扰动。 </p>
 <div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
 <thead>
@@ -214,32 +258,37 @@
 <td align="right">+10%</td>
 </tr>
 </tbody></table></div>
-<p><img src="/blog/2026/12/03/Trade and quant/From Zero to Hero Quant and Trade/download.svg" alt=""></p>
-<p>Beta 的公式</p>
-<p>$<br>\boxed{\beta&#x3D;\frac{\operatorname{Cov}(R_i,R_m)}<br>{\operatorname{Var}(R_m)}}<br>$</p>
+<figure class="academic-figure"><img src="/blog/2026/12/03/Trade and quant/From Zero to Hero Quant and Trade/download.svg" alt="不同 Beta 值下资产收益率与市场收益率的线性关系（β &#x3D; 2, 1, 0.5, 0, -1）"><figcaption><span class="academic-fig-num">Fig. 1</span> — 不同 Beta 值下资产收益率与市场收益率的线性关系（β = 2, 1, 0.5, 0, -1）</figcaption></figure>
+<h4 id="Beta-的公式"><a href="#Beta-的公式" class="headerlink" title="Beta 的公式"></a>Beta 的公式</h4><div class="math-source math-source--display">$$
+\boxed{\beta&#x3D;\frac{\operatorname{Cov}(R_i,R_m)}{\operatorname{Var}(R_m)}}
+$$</div>
 <p>其中：</p>
 <ul>
 <li><span class="math-source">$R_i$</span>：资产或策略收益率。</li>
 <li><span class="math-source">$R_m$</span>：市场收益率。</li>
-<li>Cov：Covariance（协方差）。</li>
-<li>Var：Variance（方差）。</li>
+<li><strong>Cov</strong>：Covariance（协方差）。</li>
+<li><strong>Var</strong>：Variance（方差）。</li>
 </ul>
-<p>先理解一下beta的经济意义: </p>
-<p>Beta 不等于总风险，也不等于杠杆。 一个 Beta 为零的策略仍然可能具有极高的风险，甚至破产。</p>
-<ol start="3">
-<li>什么是 Alpha（α）？</li>
-</ol>
-<p>Alpha measures the return that cannot be explained by the specified risk-factor model.</p>
-<p>Alpha 是无法被指定风险因子模型解释的系统性超额收益。</p>
+<p><strong>先理解一下beta的经济意义:</strong></p>
+<blockquote>
+<p><strong>Beta 不等于总风险，也不等于杠杆。</strong> 一个 Beta 为零的策略仍然可能具有极高的风险，甚至破产。</p>
+</blockquote>
+<hr>
+<h3 id="3-什么是-Alpha（α）？"><a href="#3-什么是-Alpha（α）？" class="headerlink" title="3. 什么是 Alpha（α）？"></a>3. 什么是 Alpha（α）？</h3><blockquote>
+<p><em>Alpha measures the return that cannot be explained by the specified risk-factor model.</em></p>
+<p><strong>Alpha 是无法被指定风险因子模型解释的系统性超额收益。</strong></p>
+</blockquote>
 <p>我们先学习最简单的单因子市场模型：</p>
-<p>$<br>\boxed{R_i&#x3D;\alpha+\beta R_m+\varepsilon}<br>$</p>
+<div class="math-source math-source--display">$$
+\boxed{R_i&#x3D;\alpha+\beta R_m+\varepsilon}
+$$</div>
 <p>其中 <span class="math-source">$\varepsilon$</span> 是随机扰动（Residual &#x2F; Error Term）。</p>
-<p>暂时假设无风险利率为零。</p>
-<ol start="4">
-<li>Risk-free Rate（无风险利率）</li>
-</ol>
-<p> The risk-free rate is the theoretical rate of return on an investment with no risk of financial loss over a specified period.</p>
-<p>无风险利率是指在给定期限内，不承担投资损失风险所能够获得的理论收益率。</p>
+<p><em>暂时假设无风险利率为零。</em></p>
+<hr>
+<h3 id="4-Risk-free-Rate（无风险利率）"><a href="#4-Risk-free-Rate（无风险利率）" class="headerlink" title="4. Risk-free Rate（无风险利率）"></a>4. Risk-free Rate（无风险利率）</h3><blockquote>
+<p><em>The risk-free rate is the theoretical rate of return on an investment with no risk of financial loss over a specified period.</em></p>
+<p><strong>无风险利率是指在给定期限内，不承担投资损失风险所能够获得的理论收益率。</strong></p>
+</blockquote>
 <p>假设的投资选项:</p>
 <div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
 <thead>
@@ -265,13 +314,11 @@
 <td>Risk of loss</td>
 </tr>
 </tbody></table></div>
-<p>为什么需要这个东西 就是一个最基础的baseline 例如假如我投资每个月亏1% 那还不如放在短期国库券的无风险投资呢 (没有理论的无风险 只不过近似)</p>
-<p>可以看出经济学中的 opportunity cost 也就是 当你作出一个选择时，所放弃的最佳替代选择的价值。 </p>
-<p>也就是我选择我那个策略 其实也就放弃了 无风险投资这个基线 如果这个价值最高 就是我的opprtunity cost.</p>
-<ol start="5">
-<li>Excess Return（超额收益率）</li>
-</ol>
-<div class="math-source math-source--display">$$
+<p>为什么需要这个东西 就是一个最基础的 <strong>baseline</strong> 例如假如我投资每个月亏1% 那还不如放在短期国库券的无风险投资呢 <em>(没有理论的无风险 只不过近似)</em></p>
+<p>可以看出经济学中的 <strong>opportunity cost</strong> 也就是 <strong>当你作出一个选择时，所放弃的最佳替代选择的价值。</strong> </p>
+<p>也就是我选择我那个策略 其实也就放弃了 无风险投资这个基线 如果这个价值最高 就是我的 <strong>opprtunity cost</strong>.</p>
+<hr>
+<h3 id="5-Excess-Return（超额收益率）"><a href="#5-Excess-Return（超额收益率）" class="headerlink" title="5. Excess Return（超额收益率）"></a>5. Excess Return（超额收益率）</h3><div class="math-source math-source--display">$$
 R_{\text{excess}} &#x3D; R_i - R_f
 $$</div>
 <div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
@@ -308,12 +355,14 @@ $$</div>
 <td align="right">-14%</td>
 </tr>
 </tbody></table></div>
-<p>Excess Return 不一定是 Alpha，因为它尚未扣除承担市场风险所带来的收益</p>
-<ol start="6">
-<li>Market Risk Premium（市场风险溢价）</li>
-</ol>
-<p>Definition<br>A risk premium is the additional expected return required by investors for bearing risk instead of holding a risk-free asset.</p>
-<p>风险溢价是投资者为了承担额外风险，而相对于持有无风险资产所要求的额外预期收益。</p>
+<blockquote>
+<p><strong>Excess Return 不一定是 Alpha，因为它尚未扣除承担市场风险所带来的收益</strong></p>
+</blockquote>
+<hr>
+<h3 id="6-Market-Risk-Premium（市场风险溢价）"><a href="#6-Market-Risk-Premium（市场风险溢价）" class="headerlink" title="6. Market Risk Premium（市场风险溢价）"></a>6. Market Risk Premium（市场风险溢价）</h3><h4 id="Definition"><a href="#Definition" class="headerlink" title="Definition"></a>Definition</h4><blockquote>
+<p><em>A risk premium is the additional expected return required by investors for bearing risk instead of holding a risk-free asset.</em></p>
+<p><strong>风险溢价是投资者为了承担额外风险，而相对于持有无风险资产所要求的额外预期收益。</strong></p>
+</blockquote>
 <div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
 <thead>
 <tr>
@@ -340,27 +389,30 @@ $$</div>
 </tbody></table></div>
 <p>假设没有其他收益或对冲价值，对于风险厌恶的投资者而言，为什么要选择 Asset A？</p>
 <p>明明不承担风险也能获得 4% 的收益，那么承担额外风险就应该获得一定的预期回报作为补偿。</p>
-<p>这个补偿就是 Risk Premium（风险溢价）。</p>
-<p>Market Risk Premium 的公式</p>
-<div class="math-source math-source--display">$$
+<p>这个补偿就是 <strong>Risk Premium（风险溢价）</strong>。</p>
+<h4 id="Market-Risk-Premium-的公式"><a href="#Market-Risk-Premium-的公式" class="headerlink" title="Market Risk Premium 的公式"></a>Market Risk Premium 的公式</h4><div class="math-source math-source--display">$$
 \boxed{\text{MRP}&#x3D;E[R_m]-R_f}
 $$</div>
 <p>其中：</p>
 <ul>
 <li><span class="math-source">$E[R_m]$</span>：Expected Market Return，市场预期收益率。</li>
 <li><span class="math-source">$R_f$</span>：Risk-free Rate，无风险利率。</li>
-<li>MRP：Market Risk Premium，市场风险溢价。</li>
+<li><strong>MRP</strong>：Market Risk Premium，市场风险溢价。</li>
 <li><span class="math-source">$E[\cdot]$</span>：Expected Value，数学期望。</li>
 </ul>
-<p>风险溢价是一种预期风险补偿，而不是保证获得的收益。</p>
-<p>承担更多风险，并不意味着一定能赚更多的钱。某些风险甚至没有相应的风险补偿。</p>
-<p><span class="math-source">$R_m-R_f$</span> 是市场实际实现的超额收益，而 <span class="math-source">$E[R_m]-R_f$</span> 是预期市场风险溢价</p>
-<ol start="7">
-<li>Complete Market Model（完整市场模型）</li>
-</ol>
-<p>之前我们学习的简化模型是：</p>
-<p>$<br>R_i&#x3D;\alpha+\beta R_m+\varepsilon<br>$</p>
-<p>如果我们把risk-free rate 加入模型</p>
+<blockquote>
+<ul>
+<li><strong>风险溢价是一种预期风险补偿，而不是保证获得的收益。</strong></li>
+<li><strong>承担更多风险，并不意味着一定能赚更多的钱。某些风险甚至没有相应的风险补偿。</strong></li>
+<li><span class="math-source">$R_m-R_f$</span> 是<strong>市场实际实现的超额收益</strong>，而 <span class="math-source">$E[R_m]-R_f$</span> 是<strong>预期市场风险溢价</strong></li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="7-Complete-Market-Model（完整市场模型）"><a href="#7-Complete-Market-Model（完整市场模型）" class="headerlink" title="7. Complete Market Model（完整市场模型）"></a>7. Complete Market Model（完整市场模型）</h3><p>之前我们学习的简化模型是：</p>
+<div class="math-source math-source--display">$$
+R_i&#x3D;\alpha+\beta R_m+\varepsilon
+$$</div>
+<p>如果我们把 <strong>risk-free rate</strong> 加入模型</p>
 <div class="math-source math-source--display">$$
 \boxed{R_i-R_f&#x3D;\alpha+\beta(R_m-R_f)+\varepsilon}
 $$</div>
@@ -396,11 +448,9 @@ $$</div>
 <td>随机扰动</td>
 </tr>
 </tbody></table></div>
-<p>这种将收益拆分成不同来源的方法叫作 Return Attribution（收益归因）</p>
-<ol start="8">
-<li>Excess Return vs Alpha</li>
-</ol>
-<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<p>这种将收益拆分成不同来源的方法叫作 <strong>Return Attribution（收益归因）</strong></p>
+<hr>
+<h3 id="8-Excess-Return-vs-Alpha"><a href="#8-Excess-Return-vs-Alpha" class="headerlink" title="8. Excess Return vs Alpha"></a>8. Excess Return vs Alpha</h3><div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
 <thead>
 <tr>
 <th>Metric</th>
@@ -424,6 +474,455 @@ $$</div>
 <td align="right">2%</td>
 </tr>
 </tbody></table></div>
+<hr>
+<h2 id="L1-02-—-Edge（交易优势）"><a href="#L1-02-—-Edge（交易优势）" class="headerlink" title="L1.02 — Edge（交易优势）"></a>L1.02 — Edge（交易优势）</h2><h3 id="1-Definition（定义）"><a href="#1-Definition（定义）" class="headerlink" title="1. Definition（定义）"></a>1. Definition（定义）</h3><blockquote>
+<p><em>A trading edge is a repeatable statistical advantage that allows a trader or strategy to generate favorable expected outcomes after accounting for trading costs.</em></p>
+</blockquote>
+<ul>
+<li><strong>Repeatable</strong>：可重复，而不是一次性的运气。</li>
+<li><strong>Statistical Advantage</strong>：统计意义上的优势。</li>
+<li><strong>After Trading Costs</strong>：扣除交易成本之后。</li>
+</ul>
+<blockquote>
+<p><strong>正的净预期收益不一定意味着存在 Alpha，因为这种收益也可能来自承担市场风险。</strong></p>
+</blockquote>
+<p>金融市场中的交易结果具有不确定性。</p>
+<p>我们无法保证每一次交易都盈利，但是，如果我们能够改变交易结果的概率分布，使长期预期结果有利于自己，就可能拥有 <strong>Edge</strong>。</p>
+<p>假设每笔交易只有盈利和亏损两种结果，且每笔交易成本固定：</p>
+<div class="math-source math-source--display">$$
+\boxed{E[X]&#x3D;pG-(1-p)L-C}
+$$</div>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-source">$p$</span></td>
+<td>Win Probability</td>
+<td>盈利概率</td>
+</tr>
+<tr>
+<td><span class="math-source">$1-p$</span></td>
+<td>Loss Probability</td>
+<td>亏损概率</td>
+</tr>
+<tr>
+<td><span class="math-source">$G$</span></td>
+<td>Average Gross Profit per Win</td>
+<td>平均单次毛盈利</td>
+</tr>
+<tr>
+<td><span class="math-source">$L$</span></td>
+<td>Average Gross Loss Magnitude</td>
+<td>平均单次毛亏损金额，取正数</td>
+</tr>
+<tr>
+<td><span class="math-source">$C$</span></td>
+<td>Transaction Cost</td>
+<td>单次交易成本</td>
+</tr>
+<tr>
+<td><span class="math-source">$E[X]$</span></td>
+<td>Expected Net Profit</td>
+<td>预期净利润</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="L1-03-—-Expected-Value（数学期望）"><a href="#L1-03-—-Expected-Value（数学期望）" class="headerlink" title="L1.03 — Expected Value（数学期望）"></a>L1.03 — Expected Value（数学期望）</h2><h3 id="1-Definition（定义）-1"><a href="#1-Definition（定义）-1" class="headerlink" title="1. Definition（定义）"></a>1. Definition（定义）</h3><blockquote>
+<p><em>The expected value of a random variable is the probability-weighted average of its possible outcomes.</em></p>
+<p><strong>数学期望是随机变量所有可能取值的概率加权平均值</strong></p>
+</blockquote>
+<div class="math-source math-source--display">$$
+\boxed{E[X]&#x3D;\sum_{i&#x3D;1}^{n}p_ix_i}
+$$</div>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-source">$X$</span></td>
+<td>Random Variable</td>
+<td>随机变量</td>
+</tr>
+<tr>
+<td><span class="math-source">$x_i$</span></td>
+<td>Possible Outcome</td>
+<td>可能的结果</td>
+</tr>
+<tr>
+<td><span class="math-source">$p_i$</span></td>
+<td>Probability of Outcome</td>
+<td>该结果发生的概率</td>
+</tr>
+<tr>
+<td><span class="math-source">$n$</span></td>
+<td>Number of Possible Outcomes</td>
+<td>可能结果的数量</td>
+</tr>
+<tr>
+<td><span class="math-source">$E[X]$</span></td>
+<td>Expected Value</td>
+<td>数学期望</td>
+</tr>
+<tr>
+<td><span class="math-source">$\sum$</span></td>
+<td>Summation</td>
+<td>求和</td>
+</tr>
+</tbody></table></div>
+<p>其中所有可能结果的概率之和必须等于 1：</p>
+<hr>
+<h3 id="2-Expected-Value-vs-Sample-Mean"><a href="#2-Expected-Value-vs-Sample-Mean" class="headerlink" title="2. Expected Value vs Sample Mean"></a>2. Expected Value vs Sample Mean</h3><div class="math-source math-source--display">$$
+E[X]&#x3D;\sum_{i&#x3D;1}^{n}p_ix_i
+$$</div>
+<p>描述理论概率分布的平均结果。</p>
+<div class="math-source math-source--display">$$
+\bar X&#x3D;\frac{1}{N}\sum_{i&#x3D;1}^{N}X_i
+$$</div>
+<p>描述实际收集到的数据的平均结果。</p>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Expected Value</th>
+<th>Sample Mean</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Symbol</td>
+<td><span class="math-source">$E[X]$</span></td>
+<td><span class="math-source">$\bar X$</span></td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Probability Distribution</td>
+<td>Observed Data</td>
+</tr>
+<tr>
+<td>Nature</td>
+<td>理论量</td>
+<td>样本统计量</td>
+</tr>
+<tr>
+<td>Known in financial markets?</td>
+<td>Generally unknown</td>
+<td>Observable</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>描述真实分布的均值</td>
+<td>估计总体均值</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="Linearity-of-Expectation（期望的线性性质）"><a href="#Linearity-of-Expectation（期望的线性性质）" class="headerlink" title="Linearity of Expectation（期望的线性性质）"></a>Linearity of Expectation（期望的线性性质）</h3><div class="math-source math-source--display">$$
+\boxed{E[aX+bY]&#x3D;aE[X]+bE[Y]}
+$$</div>
+<p>假设你进行了 <span class="math-source">$N$</span> 次交易，那么累计利润为：</p>
+<div class="math-source math-source--display">$$
+S_N&#x3D;X_1+X_2+\cdots+X_N
+$$</div>
+<p>根据期望的线性性质：</p>
+<div class="math-source math-source--display">$$
+E[S_N]&#x3D;\sum_{i&#x3D;1}^{N}E[X_i]
+$$</div>
+<p>如果每次交易的数学期望都相同，等于 <span class="math-source">$\mu$</span>：</p>
+<div class="math-source math-source--display">$$
+\boxed{E[S_N]&#x3D;N\mu}
+$$</div>
+<hr>
+<h3 id="Break-even-Win-Rate（盈亏平衡胜率）"><a href="#Break-even-Win-Rate（盈亏平衡胜率）" class="headerlink" title="Break-even Win Rate（盈亏平衡胜率）"></a>Break-even Win Rate（盈亏平衡胜率）</h3><div class="math-source math-source--display">$$
+E[X]&#x3D;pG-(1-p)L-C
+$$</div>
+<p>如果是刚好不赚不亏</p>
+<div class="math-source math-source--display">$$
+0 &#x3D; pG -(1-p)L-C
+$$</div>
+<div class="math-source math-source--display">$$
+p_{\text{BE}}&#x3D;\frac{L+C}{G+L}
+$$</div>
+<hr>
+<h2 id="L1-04-—-PnL-Return（盈亏与收益率）"><a href="#L1-04-—-PnL-Return（盈亏与收益率）" class="headerlink" title="L1.04 — PnL &amp; Return（盈亏与收益率）"></a>L1.04 — PnL &amp; Return（盈亏与收益率）</h2><h3 id="1-PnL（Profit-and-Loss）"><a href="#1-PnL（Profit-and-Loss）" class="headerlink" title="1. PnL（Profit and Loss）"></a>1. PnL（Profit and Loss）</h3><blockquote>
+<p><em>PnL measures the monetary profit or loss generated by a position, trade, or portfolio.</em></p>
+<p><strong>PnL 衡量一个持仓、一笔交易或一个投资组合产生的实际金额盈亏。</strong></p>
+</blockquote>
+<p>假设你以 $100 的价格买入 10 股股票，然后以 $120 的价格全部卖出。</p>
+<p>暂时忽略交易成本。</p>
+<div class="math-source math-source--display">$$
+PnL&#x3D;(120-100)\times10
+$$</div>
+<div class="math-source math-source--display">$$
+&#x3D;\boxed{\$200}
+$$</div>
+<div class="math-source math-source--display">$$
+\boxed{PnL_{\text{gross}}
+&#x3D;Q(P_{\text{exit}}-P_{\text{entry}})}
+$$</div>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-source">$Q$</span></td>
+<td>Quantity</td>
+<td>持仓数量</td>
+</tr>
+<tr>
+<td><span class="math-source">$P_{\text{entry}}$</span></td>
+<td>Entry Price</td>
+<td>买入价格</td>
+</tr>
+<tr>
+<td><span class="math-source">$P_{\text{exit}}$</span></td>
+<td>Exit Price</td>
+<td>卖出价格</td>
+</tr>
+<tr>
+<td><span class="math-source">$PnL_{\text{gross}}$</span></td>
+<td>Gross Profit and Loss</td>
+<td>毛盈亏</td>
+</tr>
+<tr>
+<td><span class="math-source">$PnL_{\text{net}}$</span></td>
+<td>Net Profit and Loss</td>
+<td>净盈亏</td>
+</tr>
+<tr>
+<td><span class="math-source">$C$</span></td>
+<td>Transaction Costs</td>
+<td>交易成本</td>
+</tr>
+</tbody></table></div>
+<div class="math-source math-source--display">$$
+PnL_{\text{net}}&#x3D;Q(P_{\text{exit}}-P_{\text{entry}})-C
+$$</div>
+<hr>
+<h3 id="2-Return（收益率）"><a href="#2-Return（收益率）" class="headerlink" title="2. Return（收益率）"></a>2. Return（收益率）</h3><blockquote>
+<p><em>Return measures the profit or loss relative to the capital invested.</em></p>
+</blockquote>
+<p>Return是为了对比相对于本金的成长 因为如果是看 PnL就是只有绝对数值:</p>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th align="right">Strategy A</th>
+<th align="right">Strategy B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Initial Capital</td>
+<td align="right">$100,000</td>
+<td align="right">$1,000</td>
+</tr>
+<tr>
+<td>PnL</td>
+<td align="right">$5,000</td>
+<td align="right">$200</td>
+</tr>
+<tr>
+<td>Return</td>
+<td align="right">5%</td>
+<td align="right">20%</td>
+</tr>
+</tbody></table></div>
+<div class="math-source math-source--display">$$
+R&#x3D;\frac{PnL_{\text{net}}}{W_0}
+$$</div>
+<div class="math-source math-source--display">$$
+R&#x3D;\frac{W_1-W_0}{W_0}
+&#x3D;\frac{W_1}{W_0}-1
+$$</div>
+<p>其中 <span class="math-source">$W_0$</span> 是初始资本 <span class="math-source">$W_1$</span> 是期末</p>
+<h4 id="Position-Return-vs-Portfolio-Return（持仓收益率与投资组合收益率）"><a href="#Position-Return-vs-Portfolio-Return（持仓收益率与投资组合收益率）" class="headerlink" title="Position Return vs Portfolio Return（持仓收益率与投资组合收益率）"></a>Position Return vs Portfolio Return（持仓收益率与投资组合收益率）</h4><p>假设你的账户总资产是 $10,000，但你只使用 $2,000 买入股票，剩余 $8,000 持有现金。</p>
+<p><strong>Position Return（持仓收益率）：</strong></p>
+<div class="math-source math-source--display">$$
+R_{\text{position}}&#x3D;\frac{400}{2000}&#x3D;20\%
+$$</div>
+<p><strong>Portfolio Return（投资组合收益率）：</strong></p>
+<div class="math-source math-source--display">$$
+R_{\text{portfolio}}&#x3D;\frac{400}{10000}&#x3D;4\%
+$$</div>
+<p>Position return是相对持仓的 Portfolio是相对于整个投资组合的(现金包括在内)</p>
+<h4 id="Position-Sizing（仓位管理）"><a href="#Position-Sizing（仓位管理）" class="headerlink" title="Position Sizing（仓位管理）"></a>Position Sizing（仓位管理）</h4><div class="math-source math-source--display">$$
+w&#x3D;\frac{\text{Position Value}}{\text{Portfolio Value}}
+$$</div>
+<div class="math-source math-source--display">$$
+R_{\text{portfolio}}&#x3D;wR_{\text{position}}
+$$</div>
+<hr>
+<h3 id="Equity-Curve（账户净值曲线）"><a href="#Equity-Curve（账户净值曲线）" class="headerlink" title="Equity Curve（账户净值曲线）"></a>Equity Curve（账户净值曲线）</h3><blockquote>
+<p><em>An equity curve is a time series representing the total value of a trading account or portfolio over time.</em></p>
+<p><strong>Equity Curve 是描述交易账户或投资组合总价值随时间变化的时间序列。</strong></p>
+</blockquote>
+<div class="math-source math-source--display">$$
+W_t&#x3D;C_t+\sum_{i&#x3D;1}^{n}Q_{i,t}P_{i,t}
+$$</div>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-source">$W_t$</span></td>
+<td>Portfolio Equity at Time t</td>
+<td>时刻 t 的账户净值</td>
+</tr>
+<tr>
+<td><span class="math-source">$C_t$</span></td>
+<td>Cash Balance</td>
+<td>现金余额</td>
+</tr>
+<tr>
+<td><span class="math-source">$Q_{i,t}$</span></td>
+<td>Quantity of Asset i</td>
+<td>资产 i 的持仓数量</td>
+</tr>
+<tr>
+<td><span class="math-source">$P_{i,t}$</span></td>
+<td>Market Price of Asset i</td>
+<td>资产 i 的当前市场价格</td>
+</tr>
+<tr>
+<td><span class="math-source">$n$</span></td>
+<td>Number of Assets</td>
+<td>持仓资产数量</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="L1-05-—-Cumulative-Return（累计收益率）"><a href="#L1-05-—-Cumulative-Return（累计收益率）" class="headerlink" title="L1.05 — Cumulative Return（累计收益率）"></a>L1.05 — Cumulative Return（累计收益率）</h2><blockquote>
+<p><em>Cumulative return measures the total percentage change in the value of an investment over a specified period.</em></p>
+<p><strong>累计收益率衡量一项投资在指定时间内的总价值变化比例。</strong></p>
+</blockquote>
+<p>假设没有外部资金存入或提取：</p>
+<div class="math-source math-source--display">$$
+R_{\text{cum}}&#x3D;\frac{W_T-W_0}{W_0}
+&#x3D;\frac{W_T}{W_0}-1
+$$</div>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="math-source">$W_0$</span></td>
+<td>Initial Wealth</td>
+<td>初始资本</td>
+</tr>
+<tr>
+<td><span class="math-source">$W_T$</span></td>
+<td>Terminal Wealth</td>
+<td>期末资本</td>
+</tr>
+<tr>
+<td><span class="math-source">$T$</span></td>
+<td>Investment Horizon</td>
+<td>投资期限</td>
+</tr>
+<tr>
+<td><span class="math-source">$R_{\text{cum}}$</span></td>
+<td>Cumulative Return</td>
+<td>累计收益率</td>
+</tr>
+</tbody></table></div>
+<div class="math-source math-source--display">$$
+W_t&#x3D;W_{t-1}(1+r_t)
+$$</div>
+<div class="math-source math-source--display">$$
+W_T&#x3D;W_0\prod_{t&#x3D;1}^{T}(1+r_t)
+$$</div>
+<div class="math-source math-source--display">$$
+R_{\text{cum}}&#x3D;\prod_{t&#x3D;1}^{T}(1+r_t)-1
+$$</div>
+<hr>
+<h3 id="Recovery-Return（回本所需收益率）"><a href="#Recovery-Return（回本所需收益率）" class="headerlink" title="Recovery Return（回本所需收益率）"></a>Recovery Return（回本所需收益率）</h3><p>假设你的账户亏损了 50%。</p>
+<p>需要上涨多少才能回本？</p>
+<p>不是 50%，而是 100%。</p>
+<p>因为：</p>
+<div class="math-source math-source--display">$$
+1000(1-0.5)&#x3D;500
+$$</div>
+<div class="math-source math-source--display">$$
+500(1+1)&#x3D;1000
+$$</div>
+<p>假设亏损比例为 <span class="math-source">$d$</span>，回本所需收益率为 <span class="math-source">$g$</span>。</p>
+<div class="math-source math-source--display">$$
+W_0(1-d)(1+g)&#x3D;W_0
+$$</div>
+<p>两边除以 <span class="math-source">$W_0$</span>：</p>
+<div class="math-source math-source--display">$$
+(1-d)(1+g)&#x3D;1
+$$</div>
+<div class="math-source math-source--display">$$
+1+g&#x3D;\frac{1}{1-d}
+$$</div>
+<p>因此：</p>
+<div class="math-source math-source--display">$$
+\boxed{g&#x3D;\frac{d}{1-d}}
+$$</div>
+<p>其中 <span class="math-source">$(0\leq d&lt;1)$</span>。</p>
+<hr>
+<h3 id="Expected-Profit-vs-Wealth-Growth（预期利润与资本增长）"><a href="#Expected-Profit-vs-Wealth-Growth（预期利润与资本增长）" class="headerlink" title="Expected Profit vs Wealth Growth（预期利润与资本增长）"></a>Expected Profit vs Wealth Growth（预期利润与资本增长）</h3><p>假设有一个交易策略，每次交易存在以下两种结果：</p>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th align="right">Probability</th>
+<th align="right">Return</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Win</td>
+<td align="right">50%</td>
+<td align="right">+60%</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td align="right">50%</td>
+<td align="right">-50%</td>
+</tr>
+</tbody></table></div>
+<p>每次交易的预期收益率：</p>
+<div class="math-source math-source--display">$$
+E[R]&#x3D;0.5(0.6)+0.5(-0.5)
+$$</div>
+<div class="math-source math-source--display">$$
+&#x3D;\boxed{+5\%}
+$$</div>
+<p>这个策略拥有正的数学期望。</p>
+<p>但是，假设你每次投入全部资本，并且经历一次盈利和一次亏损：</p>
+<div class="math-source math-source--display">$$
+W_2&#x3D;1000(1.6)(0.5)
+$$</div>
+<div class="math-source math-source--display">$$
+&#x3D;\$800
+$$</div>
+<p>累计收益率：</p>
+<div class="math-source math-source--display">$$
+R_{\text{cum}}&#x3D;-20\%
+$$</div>
+<figure class="academic-figure"><img src="/blog/2026/12/03/Trade and quant/From Zero to Hero Quant and Trade/chart-line.png" alt="满仓交替盈亏（+60% &#x2F; -50%）10 次交易后的账户净值衰减曲线"><figcaption><span class="academic-fig-num">Fig. 2</span> — 满仓交替盈亏（+60% / -50%）10 次交易后的账户净值衰减曲线</figcaption></figure>
+<blockquote>
+<p><strong>拥有正的 Edge，不代表采用任意仓位都能实现长期资本增长。</strong></p>
+</blockquote>
+<p>所以要做好仓位管理。</p>
 </div>
         
 
@@ -468,13 +967,6 @@ $$</div>
               
                 
                 <li>
-                  <time datetime="2026-12-03T09:44:25.000Z">2026-12-03</time>
-                  <a href="/blog/2026/12/03/Trade%20and%20quant/evidence/quant-foundations/"></a>
-                  <span class="muted">Trade and quant</span>
-                </li>
-              
-                
-                <li>
                   <time datetime="2026-11-26T13:56:35.000Z">2026-11-26</time>
                   <a href="/blog/2026/11/26/Leetcode/00-Foundations/01-%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%8C%83%E5%9B%B4%E5%8F%8D%E6%8E%A8/">01-时间复杂度与数据范围反推</a>
                   <span class="muted">Leetcode</span>
@@ -484,6 +976,13 @@ $$</div>
                 <li>
                   <time datetime="2026-11-26T13:45:16.000Z">2026-11-26</time>
                   <a href="/blog/2026/11/26/Leetcode/learning-state/phase0-foundations/"></a>
+                  <span class="muted">Leetcode</span>
+                </li>
+              
+                
+                <li>
+                  <time datetime="2026-11-26T13:43:32.000Z">2026-11-26</time>
+                  <a href="/blog/2026/11/26/Leetcode/ROADMAP/">LeetCode 核心算法与代码基本功（服务 AI &amp; Quant 总路线）</a>
                   <span class="muted">Leetcode</span>
                 </li>
               

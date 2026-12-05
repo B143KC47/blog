@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#fdfdfd">
   <meta name="color-scheme" content="light dark">
   <script>try { const choice = localStorage.getItem('blackcat-theme-v2'); document.documentElement.dataset.theme = (choice === 'dark' || choice === 'light') ? choice : 'light'; } catch (_) { document.documentElement.dataset.theme = 'light'; }</script>
-  <link rel="canonical" href="https://b143kc47.github.io/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/index.html">
+  <link rel="canonical" href="https://b143kc47.github.io/blog/2026/10/13/University%20Course/MIT-18.01-Calculus/Limits-and-Continuity/index.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
@@ -31,8 +31,8 @@
     <meta name="citation_author_orcid" content="0009-0002-7298-8196">
     <meta name="citation_publication_date" content="2026/10/13">
     <meta name="citation_journal_title" content="Lance Ko blog">
-    <meta name="citation_public_url" content="https://b143kc47.github.io/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/">
-    <meta name="citation_keywords" content="Calculus; Real Analysis; Limits; MIT 18.01">
+    <meta name="citation_public_url" content="https://b143kc47.github.io/blog/2026/10/13/University%20Course/MIT-18.01-Calculus/Limits-and-Continuity/">
+    
   
   
   <link rel="icon" href="/blog/github-avatar.png?v=20261119">
@@ -40,20 +40,17 @@
   <meta name="description" content="MIT 18.01 单变量微积分笔记：单侧极限、四类间断点分类、介值定理、导数定义、链式法则与隐函数求导。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MIT 18.01 Calculus: Limits, Continuity, and Derivatives">
-<meta property="og:url" content="https://b143kc47.github.io/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/index.html">
+<meta property="og:url" content="https://b143kc47.github.io/blog/2026/10/13/University%20Course/MIT-18.01-Calculus/Limits-and-Continuity/index.html">
 <meta property="og:site_name" content="Lance Ko blog">
 <meta property="og:description" content="MIT 18.01 单变量微积分笔记：单侧极限、四类间断点分类、介值定理、导数定义、链式法则与隐函数求导。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://b143kc47.github.io/blog/images/covers/schematics/mit-calculus.svg">
+<meta property="og:image" content="https://b143kc47.github.io/blog/github-avatar.png">
 <meta property="article:published_time" content="2026-10-13T09:45:55.000Z">
 <meta property="article:modified_time" content="2026-11-29T07:33:52.061Z">
 <meta property="article:author" content="Lance Ko">
-<meta property="article:tag" content="Calculus">
-<meta property="article:tag" content="Real Analysis">
-<meta property="article:tag" content="Limits">
-<meta property="article:tag" content="MIT 18.01">
+<meta property="article:tag" content="Lance Ko, KO Ho Tin, B143KC47, blog, LLM agents, alpha mining, continual learning, computer vision">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://b143kc47.github.io/blog/images/covers/schematics/mit-calculus.svg">
+<meta name="twitter:image" content="https://b143kc47.github.io/blog/github-avatar.png">
 <!-- hexo injector head_end start --><script>window.MathJax = {"loader":{"load":["[tex]/cancel"]},"tex":{"packages":{"[+]":["cancel"]},"inlineMath":[["$","$"],["\\(","\\)"]],"displayMath":[["$$","$$"],["\\[","\\]"]],"processEscapes":true,"tags":"ams"},"options":{"skipHtmlTags":["script","noscript","style","textarea","pre","code"],"enableMenu":false}};</script>
 <script async id="mathjax-cdn-script" src="/blog/vendor/mathjax/tex-chtml.js?v=3.2.2"></script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="stylesheet" href="/blog/css/notebook-html.css?v=20261009-2"></head>
 
@@ -101,7 +98,7 @@
       
         <span aria-hidden="true">·</span>
         
-          <a href="/blog/categories/Courses/">Courses</a>
+          <a href="/blog/categories/University-Course/">University Course</a>
         
       
       
@@ -229,7 +226,7 @@
 
         <div class="prose"><p>Definitions of right-hand and left-hand limits</p>
 <p>定义左右的极限</p>
-<figure class="academic-figure"><img src="/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/image.png" alt="左右单侧极限逼近 x &#x3D; a 的几何示意"><figcaption><span class="academic-fig-num">Fig. 1</span> — 左右单侧极限逼近 x = a 的几何示意</figcaption></figure>
+<figure class="academic-figure"><img src="/blog/2026/10/13/University Course/MIT-18.01-Calculus/Limits-and-Continuity/image.png" alt="左右单侧极限逼近 x &#x3D; a 的几何示意"><figcaption><span class="academic-fig-num">Fig. 1</span> — 左右单侧极限逼近 x = a 的几何示意</figcaption></figure>
 <p>Apporch的概念就是：无限接近一个固定的数 但是永远不会达到这个数</p>
 <p>假设我们要approch A<br>左右极限就是从左边 (<span class="math-source">$-\infty$</span>,a) 接近 右边就是从(a,<span class="math-source">$\infty$</span>)</p>
 <p>写法就是:</p>
@@ -243,8 +240,8 @@
 <li>左右可能不存在 因为正无限或负无限(limits dont exist infty is not real number)</li>
 <li>左右极限可能不存在 因为无法apporch一个固定的value  (Oscillating Discontinuity)</li>
 </ul>
-<figure class="notebook-html-embed"><figcaption><a href="&#x2F;blog&#x2F;2026&#x2F;10&#x2F;13&#x2F;Courses&#x2F;MIT-18.01-Calculus&#x2F;Limits-and-Continuity&#x2F;limit_four_cases_explorer.html" target="_blank" rel="noopener">limit_four_cases_explorer.html</a></figcaption><iframe class="notebook-html-frame" src="&#x2F;blog&#x2F;2026&#x2F;10&#x2F;13&#x2F;Courses&#x2F;MIT-18.01-Calculus&#x2F;Limits-and-Continuity&#x2F;limit_four_cases_explorer.html" title="limit_four_cases_explorer.html" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe></figure>
-<figure class="academic-figure"><img src="/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/image-1.png" alt="极限存在的充要条件与四种典型情形"><figcaption><span class="academic-fig-num">Fig. 2</span> — 极限存在的充要条件与四种典型情形</figcaption></figure>
+<figure class="notebook-html-embed"><figcaption><a href="&#x2F;blog&#x2F;2026&#x2F;10&#x2F;13&#x2F;University Course&#x2F;MIT-18.01-Calculus&#x2F;Limits-and-Continuity&#x2F;limit_four_cases_explorer.html" target="_blank" rel="noopener">limit_four_cases_explorer.html</a></figcaption><iframe class="notebook-html-frame" src="&#x2F;blog&#x2F;2026&#x2F;10&#x2F;13&#x2F;University Course&#x2F;MIT-18.01-Calculus&#x2F;Limits-and-Continuity&#x2F;limit_four_cases_explorer.html" title="limit_four_cases_explorer.html" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin"></iframe></figure>
+<figure class="academic-figure"><img src="/blog/2026/10/13/University Course/MIT-18.01-Calculus/Limits-and-Continuity/image-1.png" alt="极限存在的充要条件与四种典型情形"><figcaption><span class="academic-fig-num">Fig. 2</span> — 极限存在的充要条件与四种典型情形</figcaption></figure>
 <p>Definition of the Limit (极限的定义)</p>
 <p>如果左右limits都存在并且 同样等于<br>我们说这个overall limits exists(一般的limits 指的就是overall limtis)</p>
 <p><span class="math-source">$\lim_{x\rightarrow a} f(x) &#x3D; L$</span><br>or<br><span class="math-source">$f(x) \rightarrow L \text{ as } x \rightarrow a$</span></p>
@@ -286,7 +283,7 @@
 </ul>
 </li>
 </ol>
-<figure class="academic-figure"><img src="/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/image-3.png" alt="可去间断点（Removable Discontinuity）：极限存在但不等于函数值"><figcaption><span class="academic-fig-num">Fig. 3</span> — 可去间断点（Removable Discontinuity）：极限存在但不等于函数值</figcaption></figure>
+<figure class="academic-figure"><img src="/blog/2026/10/13/University Course/MIT-18.01-Calculus/Limits-and-Continuity/image-3.png" alt="可去间断点（Removable Discontinuity）：极限存在但不等于函数值"><figcaption><span class="academic-fig-num">Fig. 3</span> — 可去间断点（Removable Discontinuity）：极限存在但不等于函数值</figcaption></figure>
 <ol start="2">
 <li><strong>Jump Discontinuity (跳跃间断点)</strong><ul>
 <li><strong>Condition:</strong> Both one-sided limits exist and are finite (<span class="math-source">$\lim_{x \to a^-} f(x), \lim_{x \to a^+} f(x) \in \mathbb{R}$</span>).</li>
@@ -295,7 +292,7 @@
 </ul>
 </li>
 </ol>
-<figure class="academic-figure"><img src="/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/image-2.png" alt="跳跃间断点（Jump Discontinuity）：左右单侧极限存在但不相等"><figcaption><span class="academic-fig-num">Fig. 4</span> — 跳跃间断点（Jump Discontinuity）：左右单侧极限存在但不相等</figcaption></figure>
+<figure class="academic-figure"><img src="/blog/2026/10/13/University Course/MIT-18.01-Calculus/Limits-and-Continuity/image-2.png" alt="跳跃间断点（Jump Discontinuity）：左右单侧极限存在但不相等"><figcaption><span class="academic-fig-num">Fig. 4</span> — 跳跃间断点（Jump Discontinuity）：左右单侧极限存在但不相等</figcaption></figure>
 <ol start="3">
 <li><strong>Infinite Discontinuity (无穷间断点)</strong><ul>
 <li><strong>Condition:</strong> At least one one-sided limit diverges to infinity.</li>
@@ -304,7 +301,7 @@
 </ul>
 </li>
 </ol>
-<figure class="academic-figure"><img src="/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/image-4.png" alt="无穷间断点（Infinite Discontinuity）：单侧极限发散至无穷"><figcaption><span class="academic-fig-num">Fig. 5</span> — 无穷间断点（Infinite Discontinuity）：单侧极限发散至无穷</figcaption></figure>
+<figure class="academic-figure"><img src="/blog/2026/10/13/University Course/MIT-18.01-Calculus/Limits-and-Continuity/image-4.png" alt="无穷间断点（Infinite Discontinuity）：单侧极限发散至无穷"><figcaption><span class="academic-fig-num">Fig. 5</span> — 无穷间断点（Infinite Discontinuity）：单侧极限发散至无穷</figcaption></figure>
 <ol start="4">
 <li><strong>Essential &#x2F; Oscillating Discontinuity (本性&#x2F;振荡间断点)</strong><ul>
 <li><strong>Condition:</strong> At least one one-sided limit does not exist (and is not <span class="math-source">$\pm\infty$</span>).</li>
@@ -313,7 +310,7 @@
 </ul>
 </li>
 </ol>
-<figure class="academic-figure"><img src="/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/image-5.png" alt="振荡间断点（Oscillating Discontinuity）：趋近点附近无限振荡"><figcaption><span class="academic-fig-num">Fig. 6</span> — 振荡间断点（Oscillating Discontinuity）：趋近点附近无限振荡</figcaption></figure>
+<figure class="academic-figure"><img src="/blog/2026/10/13/University Course/MIT-18.01-Calculus/Limits-and-Continuity/image-5.png" alt="振荡间断点（Oscillating Discontinuity）：趋近点附近无限振荡"><figcaption><span class="academic-fig-num">Fig. 6</span> — 振荡间断点（Oscillating Discontinuity）：趋近点附近无限振荡</figcaption></figure>
 <p>Basic continiuous functions</p>
 <ul>
 <li><p>all polynomials</p>
@@ -371,7 +368,7 @@
 <li><div class="math-source math-source--display">$$y &#x3D; f&#39;(a)(x-a) + f(a)$$</div>
 </li>
 </ul>
-<figure class="academic-figure"><img src="/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/image-6.png" alt="割线（Secant line）随 b 趋近 a 收敛为切线（Tangent line）"><figcaption><span class="academic-fig-num">Fig. 7</span> — 割线（Secant line）随 b 趋近 a 收敛为切线（Tangent line）</figcaption></figure>
+<figure class="academic-figure"><img src="/blog/2026/10/13/University Course/MIT-18.01-Calculus/Limits-and-Continuity/image-6.png" alt="割线（Secant line）随 b 趋近 a 收敛为切线（Tangent line）"><figcaption><span class="academic-fig-num">Fig. 7</span> — 割线（Secant line）随 b 趋近 a 收敛为切线（Tangent line）</figcaption></figure>
 <hr>
 <h3 id="一些与平时代数相似性-函数-和常数-乘除"><a href="#一些与平时代数相似性-函数-和常数-乘除" class="headerlink" title="一些与平时代数相似性 函数 + - 和常数 乘除"></a>一些与平时代数相似性 函数 <code>+</code> <code>-</code> 和常数 乘除</h3><ul>
 <li><span class="math-source">$g(x) &#x3D; k f(x)$</span> then <span class="math-source">$g&#39;(x) &#x3D; k f&#39;(x)$</span> where <span class="math-source">$k$</span> is a constant</li>
@@ -513,8 +510,8 @@ $$</div>
   aria-labelledby="comments-heading"
   data-comments-provider="disqus"
   data-comments-shortname="ko-ho-tin-blog"
-  data-comments-url="https://b143kc47.github.io/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/"
-  data-comments-identifier="/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/"
+  data-comments-url="https://b143kc47.github.io/blog/2026/10/13/University%20Course/MIT-18.01-Calculus/Limits-and-Continuity/"
+  data-comments-identifier="/2026/10/13/University Course/MIT-18.01-Calculus/Limits-and-Continuity/"
   data-comments-title="MIT 18.01 Calculus: Limits, Continuity, and Derivatives"
   data-comments-repo="B143KC47/blog"
   data-comments-issue-term="pathname"
@@ -547,23 +544,23 @@ $$</div>
               
                 
                 <li>
-                  <time datetime="2026-10-31T15:38:33.000Z">2026-10-31</time>
-                  <a href="/blog/2026/10/31/Courses/Financial-Mathematics/%E9%87%91%E8%9E%8D%E6%95%B0%E5%AD%A6/">金融数学</a>
-                  <span class="muted">Courses</span>
-                </li>
-              
-                
-                <li>
-                  <time datetime="2026-09-21T14:20:45.000Z">2026-09-21</time>
-                  <a href="/blog/2026/09/21/Courses/Cognitive-Science/Cognitive%20Science/">Cognitive Science</a>
-                  <span class="muted">Courses</span>
-                </li>
-              
-                
-                <li>
                   <time datetime="2026-12-03T10:25:41.000Z">2026-12-03</time>
                   <a href="/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/">From Zero to Hero Quant and Trade</a>
                   <span class="muted">Trade and quant</span>
+                </li>
+              
+                
+                <li>
+                  <time datetime="2026-11-26T13:56:35.000Z">2026-11-26</time>
+                  <a href="/blog/2026/11/26/Leetcode/00-Foundations/01-%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%8C%83%E5%9B%B4%E5%8F%8D%E6%8E%A8/">01-时间复杂度与数据范围反推</a>
+                  <span class="muted">Leetcode</span>
+                </li>
+              
+                
+                <li>
+                  <time datetime="2026-11-26T13:45:16.000Z">2026-11-26</time>
+                  <a href="/blog/2026/11/26/Leetcode/learning-state/phase0-foundations/"></a>
+                  <span class="muted">Leetcode</span>
                 </li>
               
             </ul>
@@ -581,15 +578,7 @@ $$</div>
         <li><a class="article-info-chip" href="/blog/series/">Course Note</a></li>
       
       
-        <li><a class="article-info-chip" href="/blog/categories/Courses/">Courses</a></li>
-      
-        <li><a class="article-info-chip" href="/blog/tags/Calculus/">Calculus</a></li>
-      
-        <li><a class="article-info-chip" href="/blog/tags/Real-Analysis/">Real Analysis</a></li>
-      
-        <li><a class="article-info-chip" href="/blog/tags/Limits/">Limits</a></li>
-      
-        <li><a class="article-info-chip" href="/blog/tags/MIT-18-01/">MIT 18.01</a></li>
+        <li><a class="article-info-chip" href="/blog/categories/University-Course/">University Course</a></li>
       
     </ul>
     <div class="article-info-author">
@@ -614,7 +603,7 @@ $$</div>
   month        = oct,
   howpublished = {Lance Ko blog},
   note         = {ORCID: 0009-0002-7298-8196},
-  url          = {https://b143kc47.github.io/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/}
+  url          = {https://b143kc47.github.io/blog/2026/10/13/University%20Course/MIT-18.01-Calculus/Limits-and-Continuity/}
 }</code></pre>
         </div>
       </details>
