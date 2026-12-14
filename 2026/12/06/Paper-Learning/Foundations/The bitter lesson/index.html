@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Bitter Lesson · Lance Ko blog</title>
+  <meta name="description" content="Research notes by Lance Ko on LLM agents, AI security, quantitative alpha mining, continual learning, and mathematical foundations.">
+  <meta name="author" content="Lance Ko">
+  <meta name="theme-color" content="#fdfdfd">
+  <meta name="color-scheme" content="light dark">
+  <script>try { const choice = localStorage.getItem('blackcat-theme-v2'); document.documentElement.dataset.theme = (choice === 'dark' || choice === 'light') ? choice : 'light'; } catch (_) { document.documentElement.dataset.theme = 'light'; }</script>
+  <link rel="canonical" href="https://b143kc47.github.io/blog/2026/12/06/Paper-Learning/Foundations/The%20bitter%20lesson/index.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+  <link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/geist-mono:vf@5.3.0/latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/blog/css/style.css?v=reader-7">
+  <link rel="stylesheet" href="/blog/css/covers.css?v=reader-14">
+  <link rel="stylesheet" href="/blog/css/appearance.css?v=20261023-1">
+  <link rel="stylesheet" href="/blog/css/topics.css?v=20261009-3">
+  <link rel="stylesheet" href="/blog/css/outline.css?v=20261009-2">
+  <link rel="stylesheet" href="/blog/css/article-footer.css?v=20261009-2">
+  <link rel="stylesheet" href="/blog/css/article-hero.css?v=20261009-2">
+  <link rel="stylesheet" href="/blog/css/polish.css?v=20261023-1">
+  <link rel="stylesheet" href="/blog/css/academic.css?v=20261215-3">
+  
+  
+    <link rel="stylesheet" href="/blog/css/article-stage.css?v=20261116-1">
+  
+  
+    <meta name="citation_title" content="The Bitter Lesson">
+    <meta name="citation_author" content="Ko, Lance">
+    <meta name="citation_author_orcid" content="0009-0002-7298-8196">
+    <meta name="citation_publication_date" content="2026/12/06">
+    <meta name="citation_journal_title" content="Lance Ko blog">
+    <meta name="citation_public_url" content="https://b143kc47.github.io/blog/2026/12/06/Paper-Learning/Foundations/The%20bitter%20lesson/">
+    
+  
+  
+  <link rel="icon" href="/blog/github-avatar.png?v=20261119">
+  <link rel="apple-touch-icon" href="/blog/github-avatar.png?v=20261119">
+  <meta name="description" content="The Bitter Lesson（苦涩的教训）1. Introduction（简介）The Bitter Lesson 是强化学习先驱 Richard Sutton 于 2019 年 3 月 13 日发表的一篇极具影响力的 AI 研究文章。它总结了人工智能过去约 70 年的发展历史，并提出一个反复出现的经验：  从长期来看，能够充分利用计算资源的通用方法，往往比依赖人类精心设计的领域知识的方法更">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Bitter Lesson">
+<meta property="og:url" content="https://b143kc47.github.io/blog/2026/12/06/Paper-Learning/Foundations/The%20bitter%20lesson/index.html">
+<meta property="og:site_name" content="Lance Ko blog">
+<meta property="og:description" content="The Bitter Lesson（苦涩的教训）1. Introduction（简介）The Bitter Lesson 是强化学习先驱 Richard Sutton 于 2019 年 3 月 13 日发表的一篇极具影响力的 AI 研究文章。它总结了人工智能过去约 70 年的发展历史，并提出一个反复出现的经验：  从长期来看，能够充分利用计算资源的通用方法，往往比依赖人类精心设计的领域知识的方法更">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://b143kc47.github.io/blog/github-avatar.png">
+<meta property="article:published_time" content="2026-12-06T06:13:59.000Z">
+<meta property="article:modified_time" content="2026-12-14T19:21:40.784Z">
+<meta property="article:author" content="Lance Ko">
+<meta property="article:tag" content="Lance Ko, KO Ho Tin, B143KC47, blog, LLM agents, alpha mining, continual learning, computer vision">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://b143kc47.github.io/blog/github-avatar.png">
+<!-- hexo injector head_end start --><script>window.MathJax = {"loader":{"load":["[tex]/cancel"]},"tex":{"packages":{"[+]":["cancel"]},"inlineMath":[["$","$"],["\\(","\\)"]],"displayMath":[["$$","$$"],["\\[","\\]"]],"processEscapes":true,"tags":"ams"},"options":{"skipHtmlTags":["script","noscript","style","textarea","pre","code"],"enableMenu":false}};</script>
+<script async id="mathjax-cdn-script" src="/blog/vendor/mathjax/tex-chtml.js?v=3.2.2"></script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to writing</a>
+    <header class="site-bar">
+  <div class="site-bar-inner">
+    <a class="brand" href="/blog/">Lance Ko blog</a>
+    <nav class="site-nav" aria-label="Primary">
+      
+        
+        <a class="nav-link" href="/blog/">Notes</a>
+      
+        
+        <a class="nav-link" href="/blog/series/">Series</a>
+      
+        
+        <a class="nav-link" href="/blog/about/">About</a>
+      
+        
+        <a class="nav-link" href="/blog/search/">Search</a>
+      
+    <button type="button" class="theme-toggle" aria-label="切换到白色主题" aria-pressed="false" hidden>
+      <svg class="theme-icon--light" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6 5 5M15 15l1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4"/></svg>
+      <svg class="theme-icon--dark" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M17 12A7.5 7.5 0 0 1 8 3a7.5 7.5 0 1 0 9 9Z"/></svg>
+      <span class="theme-toggle-label sr-only">白色主题</span>
+    </button>
+    </nav>
+  </div>
+</header>
+
+    <div class="page">
+      
+
+
+
+
+<main id="main" class="stage-main">
+  <article
+    class="post post--staged"
+    data-article-stage="true"
+    data-stage-view="split"
+    data-stage-lang="zh-CN"
+    style="--split-x: 52%; --split-y: 42%;"
+  >
+    <section class="stage-dock" id="stage-dock" aria-label="交互舞台">
+      <div class="stage-dock-chrome">
+        
+        <div class="stage-dock-actions">
+          <button type="button" class="stage-mode-pill" data-set-stage-view="stage" title="全屏舞台">
+            <span data-expand-label>全屏舞台</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-panes stage-panes--single" id="stage-panes">
+        
+          <div
+            class="stage-pane is-active"
+            id="stage-pane-pdf"
+            data-pane-id="pdf"
+            data-pane-type="pdf"
+            style="flex-grow: 1;"
+            
+          >
+            
+          </div>
+        
+      </div>
+    </section>
+
+    <div
+      class="stage-splitter"
+      id="stage-splitter"
+      role="separator"
+      tabindex="0"
+      aria-label="拖动调整舞台与正文的宽度（双击重置）"
+    ></div>
+
+    <div class="stage-reader-shell" id="stage-reader-shell" aria-label="文章正文">
+      <div class="stage-reader-bar">
+        
+
+        <button
+          type="button"
+          class="stage-contents-toggle"
+          id="stage-contents-toggle"
+          aria-expanded="false"
+          aria-controls="stage-contents-menu"
+        >
+          <span>目录</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+
+        <span class="stage-current-label" id="stage-current-label"></span>
+
+        <div class="stage-view-switch" role="group" aria-label="Display mode">
+          <button type="button" class="stage-view-btn" data-view-mode="split" aria-pressed="true">分栏</button>
+          <button type="button" class="stage-view-btn" data-view-mode="reader" aria-pressed="false">纯阅读</button>
+        </div>
+      </div>
+
+      <nav class="stage-contents-menu" id="stage-contents-menu" aria-label="目录" hidden>
+        <label class="stage-expand-all" id="stage-expand-all-wrap" hidden>
+          <input type="checkbox" id="stage-expand-all">
+          <span>展开全部组件说明</span>
+        </label>
+        <div class="stage-toc-list" id="stage-toc-list">
+          
+            <ul>
+              
+                <li>
+                  <a href="#1-Introduction%EF%BC%88%E7%AE%80%E4%BB%8B%EF%BC%89" data-stage-toc="1-Introduction（简介）">1. Introduction（简介）</a>
+                </li>
+              
+                <li>
+                  <a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AB-bitter-lesson" data-stage-toc="为什么叫-bitter-lesson">为什么叫 bitter lesson</a>
+                </li>
+              
+                <li>
+                  <a href="#%E6%B7%B1%E5%BA%A6%E7%90%86%E8%A7%A3-learn-%E5%92%8C-search" data-stage-toc="深度理解-learn-和-search">深度理解 learn 和 search</a>
+                </li>
+              
+                <li class="is-sub">
+                  <a href="#search" data-stage-toc="search">search</a>
+                </li>
+              
+                <li class="is-sub">
+                  <a href="#Learning%EF%BC%88%E5%AD%A6%E4%B9%A0%EF%BC%89" data-stage-toc="Learning（学习）">Learning（学习）</a>
+                </li>
+              
+                <li>
+                  <a href="#%E6%84%9F%E6%83%B3" data-stage-toc="感想">感想</a>
+                </li>
+              
+            </ul>
+          
+        </div>
+      </nav>
+
+      <div class="stage-reader" id="stage-reader" tabindex="0">
+        <div class="stage-reader-inner">
+          
+<header class="post-hero article-hero kp-post-hero">
+  <div class="post-head kp-post-header">
+    <h1 class="post-title">The Bitter Lesson</h1>
+    <div class="kp-article-meta">
+      <time datetime="2026-12-06T06:13:59.000Z">Dec 6, 2026</time>
+      
+        <span aria-hidden="true">·</span>
+        
+          <a href="/blog/categories/Paper-Learning/">Paper-Learning</a>
+        
+      
+      
+        <span aria-hidden="true">·</span>
+        <span class="article-kind-badge">Paper Review</span>
+      
+      
+      <span aria-hidden="true">·</span>
+      <span>3 min read</span>
+      <span class="article-share-controls kp-share-inline">
+        <button type="button" class="article-share" hidden>
+          <span>Share</span>
+        </button>
+        
+          <button type="button" class="article-stage-return" data-set-stage-view="split">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            <span>分栏画布</span>
+          </button>
+        
+        <span class="article-share-status" role="status" aria-live="polite" aria-atomic="true"></span>
+      </span>
+    </div>
+    <div class="article-share-manual" hidden>
+      <input class="article-share-link" type="text" readonly aria-label="文章链接，选择后复制">
+      <button class="article-share-dismiss" type="button" aria-label="关闭链接"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    </div>
+  </div>
+</header>
+
+
+          <div class="post-reading-layout has-outline">
+            
+              <aside class="article-outline" aria-label="目录">
+                <div class="outline-panel">
+                  <div class="outline-controls">
+                    <button type="button" class="outline-close" aria-label="关闭目录" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+                  </div>
+                  <button type="button" class="outline-stage-return" data-set-stage-view="split">← 分栏画布</button>
+                  <nav aria-label="目录">
+                    <ul>
+                      
+                        <li><a href="#1-Introduction%EF%BC%88%E7%AE%80%E4%BB%8B%EF%BC%89">1. Introduction（简介）</a></li>
+                      
+                        <li><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AB-bitter-lesson">为什么叫 bitter lesson</a></li>
+                      
+                        <li><a href="#%E6%B7%B1%E5%BA%A6%E7%90%86%E8%A7%A3-learn-%E5%92%8C-search">深度理解 learn 和 search</a></li>
+                      
+                        <li class="outline-subsection"><a href="#search">search</a></li>
+                      
+                        <li class="outline-subsection"><a href="#Learning%EF%BC%88%E5%AD%A6%E4%B9%A0%EF%BC%89">Learning（学习）</a></li>
+                      
+                        <li><a href="#%E6%84%9F%E6%83%B3">感想</a></li>
+                      
+                    </ul>
+                  </nav>
+                </div>
+              </aside>
+            
+            <div class="post-reading-content">
+              
+                <div class="outline-mobile-bar" hidden>
+                  <button type="button" class="outline-toggle" aria-label="打开目录" aria-haspopup="dialog" aria-controls="article-outline-dialog" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h1M3 10h1M3 15h1"/></svg><span>Contents</span></button>
+                  <button type="button" class="outline-stage-return outline-stage-return--mobile" data-set-stage-view="split">分栏画布</button>
+                </div>
+              
+              
+<aside class="paper-meta-card" aria-label="Target publication metadata">
+  <p class="source-kicker">[ Target Paper ]</p>
+  <p class="paper-meta-title">
+    
+      <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" target="_blank" rel="noopener noreferrer">The Bitter Lesson</a>
+    
+  </p>
+  
+    <p class="source-meta">Richard S. Sutton · Incomplete Ideas · 2019</p>
+  
+  
+    <div class="paper-meta-links">
+      
+        <a class="paper-meta-chip" href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+      
+      
+      
+    </div>
+  
+</aside>
+
+
+              <div class="prose" id="stage-prose"><h2 id="1-Introduction（简介）"><a href="#1-Introduction（简介）" class="headerlink" title="1. Introduction（简介）"></a>1. Introduction（简介）</h2><p><em>The Bitter Lesson</em> 是强化学习先驱 Richard Sutton 于 2019 年 3 月 13 日发表的一篇极具影响力的 AI 研究文章。它总结了人工智能过去约 70 年的发展历史，并提出一个反复出现的经验：</p>
+<blockquote>
+<p>从长期来看，能够充分利用计算资源的通用方法，往往比依赖人类精心设计的领域知识的方法更有效。</p>
+</blockquote>
+<p><strong>与其不断教 AI 应该如何思考，不如研究如何让 AI 利用更多计算资源，自主学习和搜索出更好的解决方法。</strong></p>
+<p>就目前来看只有两个方法会work</p>
+<ul>
+<li><p><strong>search</strong> 搜索</p>
+</li>
+<li><p><strong>learn</strong> 学习</p>
+</li>
+<li><p>把人固定的规则给予AI会导致泛化性的丧失 虽然在短期会work </p>
+</li>
+<li><p>长期来看这是两者是对立的(指 <code>固定规则</code> <code>强大的通用能力</code>)</p>
+</li>
+</ul>
+<p>文中有四个案例:</p>
+<div class="table-scroll" data-columns="3" style="--table-columns:3"><table>
+<thead>
+<tr>
+<th align="left">领域</th>
+<th align="left">早期研究方向</th>
+<th align="left">后来取得突破的方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">国际象棋</td>
+<td align="left">人类棋艺与专家知识</td>
+<td align="left">大规模深度搜索</td>
+</tr>
+<tr>
+<td align="left">围棋</td>
+<td align="left">人工设计的棋局知识</td>
+<td align="left">搜索、自博弈、价值函数学习</td>
+</tr>
+<tr>
+<td align="left">语音识别</td>
+<td align="left">人类语言与发音知识</td>
+<td align="left">统计方法、隐马尔可夫模型、深度学习</td>
+</tr>
+<tr>
+<td align="left">计算机视觉</td>
+<td align="left">边缘检测、SIFT 等人工特征</td>
+<td align="left">深度神经网络</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>用来说明一点: <strong>人工设计的方法会被充分利用计算资源的搜索方法给超过</strong></p>
+</blockquote>
+<hr>
+<h2 id="为什么叫-bitter-lesson"><a href="#为什么叫-bitter-lesson" class="headerlink" title="为什么叫 bitter lesson"></a>为什么叫 bitter lesson</h2><p>就是因为是一种人的短期心理上的满足而忽视了长期下的最终能力</p>
+<p><code>研究人员把人类知识规则 嵌入 agent</code>  -&gt; <code>短期提升</code> -&gt; <code>长期来看 上限陷入瓶颈</code> -&gt; <code>被搜索和学习扩大计算规模的方法所打败</code></p>
+<blockquote>
+<p>因为最终被超越的，恰恰是研究人员投入大量心血、最为偏爱的<strong>人类中心主义方法</strong></p>
+</blockquote>
+<hr>
+<h2 id="深度理解-learn-和-search"><a href="#深度理解-learn-和-search" class="headerlink" title="深度理解 learn 和 search"></a>深度理解 learn 和 search</h2><h3 id="search"><a href="#search" class="headerlink" title="search"></a>search</h3><p><strong>search的本质是什么 ？</strong></p>
+<blockquote>
+<p>在一个巨大的搜索空间中，通过探索、评估和筛选不同的候选解，寻找满足目标的解，或者尽可能接近最优解</p>
+</blockquote>
+<p><strong>Search Algorithm 的核心问题：</strong></p>
+<ul>
+<li>如何在巨大的 Search Space 中分配有限的计算资源？</li>
+<li>如何判断哪些路径值得进一步探索？</li>
+<li>如何设计具有通用性和可扩展性的搜索方法？</li>
+<li>如何将更多计算资源转化为更好的解决方案？</li>
+</ul>
+<h3 id="Learning（学习）"><a href="#Learning（学习）" class="headerlink" title="Learning（学习）"></a>Learning（学习）</h3><p><strong>learn的本质是什么 ?</strong></p>
+<p><strong>Learning 的本质是什么？</strong></p>
+<blockquote>
+<p>从已有的数据和经验中提取可复用的知识、规律与结构，从而改善系统在未来任务中的表现。</p>
+</blockquote>
+<p><strong>Learning Algorithm 的核心问题：</strong></p>
+<ul>
+<li>如何从已有经验中提取有效的信息与规律？</li>
+<li>如何将过去获得的知识泛化到未见过的问题？</li>
+<li>如何利用学习到的知识指导未来的搜索？</li>
+<li>如何将更多数据与计算资源转化为更强的能力</li>
+</ul>
+<h2 id="感想"><a href="#感想" class="headerlink" title="感想"></a>感想</h2><p>感觉就是bitter lesson<br>其实有点类似第一性原则拆解了什么方法<br>一种拆解底层的方法论<br>我们需要探究AI本质发展的探索</p>
+<p>其实最主要就是一些设计能不能随着计算资源增长而扩展，过度依赖人工领域的知识设计。</p>
+<p>因为我们需要利用计算资源增长的优势 </p>
+<p>但是Bitter lesson 和 scaling的区别是什么？？？</p>
+<p>You need fancy algorithms, but you want fancy algorithms that will scale with computation.</p>
+<p><img src="/blog/2026/12/06/Paper-Learning/Foundations/The bitter lesson/image.png"></p>
+<p>scaling的efficiency matter 我们需要一种人工设计复杂的算法来提升scaling的efficiency<br>也就是这里 人工设计的复杂系统 可以帮助搜索 和学习 二者可以相辅相成</p>
+<p>以及如何获取experience of era (我们需要agent 获取现实世界的数据 其实也是就是 为什么AI厂商会需要 AI4SCI计划 我们需要一些新领域 AI不擅长 并且累积这种经验)</p>
+</div>
+              
+
+              
+<section
+  class="article-comments"
+  id="comments"
+  aria-labelledby="comments-heading"
+  data-comments-provider="disqus"
+  data-comments-shortname="ko-ho-tin-blog"
+  data-comments-url="https://b143kc47.github.io/blog/2026/12/06/Paper-Learning/Foundations/The%20bitter%20lesson/"
+  data-comments-identifier="/2026/12/06/Paper-Learning/Foundations/The bitter lesson/"
+  data-comments-title="The Bitter Lesson"
+  data-comments-repo="B143KC47/blog"
+  data-comments-issue-term="pathname"
+  data-comments-label="comment"
+  data-comments-repo-id=""
+  data-comments-category="General"
+  data-comments-category-id=""
+>
+  
+    <h2 class="sr-only" id="comments-heading">Comments</h2>
+  
+  <div class="article-comments-thread" data-comments-mount>
+    
+      <div id="disqus_thread"></div>
+    
+    <noscript>Please enable JavaScript to view the <a target="_blank" href="https://disqus.com/?ref_noscript" rel="nofollow noopener">comments powered by Disqus.</a></noscript>
+  </div>
+</section>
+
+
+            </div>
+          </div>
+
+          <div class="post-well">
+            
+            
+              <section class="keep-reading stage-keep-reading kp-related" aria-labelledby="keep-reading-heading">
+                <div class="keep-head">
+                  <h2 id="keep-reading-heading">Related Notes</h2>
+                  <a class="keep-all" href="/blog/series/">All series →</a>
+                </div>
+                <ul class="kp-related-list">
+                  
+                    
+                    <li>
+                      <time datetime="2026-12-05T17:19:58.000Z">2026-12-06</time>
+                      <a href="/blog/2026/12/06/Paper-Learning/Foundations/Computing%20Machinery%20and%20Intelligence/">Computing Machinery and Intelligence</a>
+                      <span class="muted">Paper-Learning</span>
+                    </li>
+                  
+                    
+                    <li>
+                      <time datetime="2026-10-16T14:07:20.000Z">2026-10-16</time>
+                      <a href="/blog/2026/10/16/Paper-Learning/Complex-Systems/The%20First%20Law%20of%20Complexodynamics/">The First Law of Complexodynamics</a>
+                      <span class="muted">Paper-Learning</span>
+                    </li>
+                  
+                    
+                    <li>
+                      <time datetime="2026-10-14T14:36:27.000Z">2026-10-14</time>
+                      <a href="/blog/2026/10/14/Paper-Learning/Deep-Learning/Deep%20Residual%20Learning%20for%20Image%20Recognition/">Deep Residual Learning for Image Recognition</a>
+                      <span class="muted">Paper-Learning</span>
+                    </li>
+                  
+                </ul>
+              </section>
+            
+          </div>
+
+          
+<footer class="article-info" aria-label="Article information">
+  <div class="article-info-inner">
+    <ul class="article-info-topics" aria-label="Year and topics">
+      <li><a class="article-info-chip" href="/blog/archives/2026/">2026</a></li>
+      
+        <li><a class="article-info-chip" href="/blog/series/">Paper Review</a></li>
+      
+      
+        <li><a class="article-info-chip" href="/blog/categories/Paper-Learning/">Paper-Learning</a></li>
+      
+    </ul>
+    <div class="article-info-author">
+      <p class="article-info-label">Author</p>
+      <div class="article-info-author-row">
+        
+          <a class="article-info-name" href="/blog/about/" rel="author">Lance Ko</a>
+        
+        
+          <a class="article-info-orcid" href="https://orcid.org/0009-0002-7298-8196" target="_blank" rel="me noopener noreferrer">ORCID 0009-0002-7298-8196</a>
+        
+      </div>
+    </div>
+    
+      <details class="fold article-cite-fold">
+        <summary>Cite this note (BibTeX)</summary>
+        <div class="fold-body">
+          <pre class="literal-block literal-block--code"><code>@misc{ko2026the,
+  author       = {Ko, Lance},
+  title        = {{The Bitter Lesson}},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Lance Ko blog},
+  note         = {ORCID: 0009-0002-7298-8196},
+  url          = {https://b143kc47.github.io/blog/2026/12/06/Paper-Learning/Foundations/The%20bitter%20lesson/}
+}</code></pre>
+        </div>
+      </details>
+    
+    
+  </div>
+</footer>
+
+        </div>
+      </div>
+
+      <div class="stage-transport" id="stage-transport" hidden>
+        <div class="stage-tp-progress"><i id="stage-tp-bar"></i></div>
+        <button type="button" id="stage-tp-prev" aria-label="上一节">←</button>
+        <button type="button" id="stage-tp-play" class="stage-tp-play">自动播放</button>
+        <button type="button" id="stage-tp-next" aria-label="下一节">→</button>
+        <span class="stage-tp-label" id="stage-tp-label"></span>
+        <span class="stage-tp-count" id="stage-tp-count"></span>
+      </div>
+    </div>
+
+    <div class="sr-only" id="stage-announce" role="status" aria-live="polite"></div>
+    <script type="application/json" id="article-stage-data">{"split":52,"mobileSplit":42,"mode":"single","defaultView":"split","card":"top-left","autoplay":false,"dwell":8,"loop":false,"nav":[],"panes":[{"id":"pdf","type":"pdf","label":"原文 PDF","size":1,"rawSrc":"The Bitter Lesson _ bitterlesson(1).pdf","src":"/blog/2026/12/06/Paper-Learning/Foundations/The%20bitter%20lesson/The%20Bitter%20Lesson%20_%20bitterlesson(1).pdf","page":1}],"clips":{},"series":{},"sceneData":{},"logRoots":{},"entries":{}}</script>
+    
+  </article>
+</main>
+
+
+
+    </div>
+    <footer class="site-foot">
+  <div class="measure kp-measure kp-foot-inner">
+    <span class="kp-foot-author">Lance Ko</span>
+    <nav class="kp-foot-links" aria-label="Links">
+      
+        <a href="https://b143kc47.github.io" target="_blank" rel="me noopener noreferrer">Homepage ↗</a>
+      
+      <a href="https://github.com/B143KC47" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://scholar.google.com/scholar?q=%22Ho+Tin+Ko%22" target="_blank" rel="noopener noreferrer">Scholar</a>
+      
+        <a href="https://orcid.org/0009-0002-7298-8196" target="_blank" rel="me noopener noreferrer">ORCID</a>
+      
+      <a href="mailto:s20200057@ylmass.edu.hk">Email</a>
+    </nav>
+  </div>
+</footer>
+
+    <script src="/blog/js/covers.js?v=reader-10"></script>
+    <script src="/blog/js/reading.js?v=reader-3"></script>
+    <script src="/blog/js/main.js?v=20261119-3"></script>
+    <script src="/blog/js/appearance.js?v=20261119-2"></script>
+    <script src="/blog/js/topics.js?v=20261215-2"></script>
+    <script src="/blog/js/outline.js?v=20261009-3"></script>
+    <script src="/blog/js/article-share.js?v=20261009-2"></script>
+    <script src="/blog/js/comments.js?v=20261119-5" defer></script>
+    
+    
+      <script src="/blog/js/article-stage.js?v=20261116-1" defer></script>
+    
+  </body>
+</html>

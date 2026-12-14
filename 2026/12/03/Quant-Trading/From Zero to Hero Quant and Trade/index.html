@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#fdfdfd">
   <meta name="color-scheme" content="light dark">
   <script>try { const choice = localStorage.getItem('blackcat-theme-v2'); document.documentElement.dataset.theme = (choice === 'dark' || choice === 'light') ? choice : 'light'; } catch (_) { document.documentElement.dataset.theme = 'light'; }</script>
-  <link rel="canonical" href="https://b143kc47.github.io/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/index.html">
+  <link rel="canonical" href="https://b143kc47.github.io/blog/2026/12/03/Quant-Trading/From%20Zero%20to%20Hero%20Quant%20and%20Trade/index.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/blog/css/article-footer.css?v=20261009-2">
   <link rel="stylesheet" href="/blog/css/article-hero.css?v=20261009-2">
   <link rel="stylesheet" href="/blog/css/polish.css?v=20261023-1">
-  <link rel="stylesheet" href="/blog/css/academic.css?v=20261119-3">
+  <link rel="stylesheet" href="/blog/css/academic.css?v=20261215-3">
   
   
   
@@ -31,7 +31,7 @@
     <meta name="citation_author_orcid" content="0009-0002-7298-8196">
     <meta name="citation_publication_date" content="2026/12/03">
     <meta name="citation_journal_title" content="Lance Ko blog">
-    <meta name="citation_public_url" content="https://b143kc47.github.io/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/">
+    <meta name="citation_public_url" content="https://b143kc47.github.io/blog/2026/12/03/Quant-Trading/From%20Zero%20to%20Hero%20Quant%20and%20Trade/">
     
   
   
@@ -40,13 +40,13 @@
   <meta name="description" content="From Zero to Hero Quant and Trade 从零到一 量化与交易L1.01 — Alpha 与 Beta假设你开发了一个交易系统，运行一年后赚了 30%。 你是一个优秀的量化研究员吗？ 不一定。 假设同一年：    Object Annual Return    Trading Strategy +30%   Market Index +40%   你虽然赚钱了，但并不意味">
 <meta property="og:type" content="article">
 <meta property="og:title" content="From Zero to Hero Quant and Trade">
-<meta property="og:url" content="https://b143kc47.github.io/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/index.html">
+<meta property="og:url" content="https://b143kc47.github.io/blog/2026/12/03/Quant-Trading/From%20Zero%20to%20Hero%20Quant%20and%20Trade/index.html">
 <meta property="og:site_name" content="Lance Ko blog">
 <meta property="og:description" content="From Zero to Hero Quant and Trade 从零到一 量化与交易L1.01 — Alpha 与 Beta假设你开发了一个交易系统，运行一年后赚了 30%。 你是一个优秀的量化研究员吗？ 不一定。 假设同一年：    Object Annual Return    Trading Strategy +30%   Market Index +40%   你虽然赚钱了，但并不意味">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://b143kc47.github.io/blog/github-avatar.png">
 <meta property="article:published_time" content="2026-12-03T10:25:41.000Z">
-<meta property="article:modified_time" content="2026-12-05T13:00:02.388Z">
+<meta property="article:modified_time" content="2026-12-14T19:29:19.577Z">
 <meta property="article:author" content="Lance Ko">
 <meta property="article:tag" content="Lance Ko, KO Ho Tin, B143KC47, blog, LLM agents, alpha mining, continual learning, computer vision">
 <meta name="twitter:card" content="summary">
@@ -98,13 +98,16 @@
       
         <span aria-hidden="true">·</span>
         
-          <a href="/blog/categories/Trade-and-quant/">Trade and quant</a>
+          <a href="/blog/categories/Quant-Trading/">Quant-Trading</a>
         
       
       
+        <span aria-hidden="true">·</span>
+        <span class="article-kind-badge">Course Note</span>
+      
       
       <span aria-hidden="true">·</span>
-      <span>10 min read</span>
+      <span>12 min read</span>
       <span class="article-share-controls kp-share-inline">
         <button type="button" class="article-share" hidden>
           <span>Share</span>
@@ -258,7 +261,7 @@
 <td align="right">+10%</td>
 </tr>
 </tbody></table></div>
-<figure class="academic-figure"><img src="/blog/2026/12/03/Trade and quant/From Zero to Hero Quant and Trade/download.svg" alt="不同 Beta 值下资产收益率与市场收益率的线性关系（β &#x3D; 2, 1, 0.5, 0, -1）"><figcaption><span class="academic-fig-num">Fig. 1</span> — 不同 Beta 值下资产收益率与市场收益率的线性关系（β = 2, 1, 0.5, 0, -1）</figcaption></figure>
+<figure class="academic-figure"><img src="/blog/2026/12/03/Quant-Trading/From Zero to Hero Quant and Trade/download.svg" alt="不同 Beta 值下资产收益率与市场收益率的线性关系（β &#x3D; 2, 1, 0.5, 0, -1）"><figcaption><span class="academic-fig-num">Fig. 1</span> — 不同 Beta 值下资产收益率与市场收益率的线性关系（β = 2, 1, 0.5, 0, -1）</figcaption></figure>
 <h4 id="Beta-的公式"><a href="#Beta-的公式" class="headerlink" title="Beta 的公式"></a>Beta 的公式</h4><div class="math-source math-source--display">$$
 \boxed{\beta&#x3D;\frac{\operatorname{Cov}(R_i,R_m)}{\operatorname{Var}(R_m)}}
 $$</div>
@@ -475,6 +478,192 @@ $$</div>
 </tr>
 </tbody></table></div>
 <hr>
+<ol start="9">
+<li>Model Benchmark Return（模型基准收益率）</li>
+</ol>
+<p>9.1 为什么需要 Benchmark？<br>假设你开发了一个量化策略，今年赚了 30%。</p>
+<p>你希望知道这个策略究竟是因为自身具有 Alpha 而赚钱，还是单纯因为承担了市场风险。</p>
+<div class="table-scroll" data-columns="2" style="--table-columns:2"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Strategy Return</td>
+<td align="right">30%</td>
+</tr>
+<tr>
+<td>Market Return</td>
+<td align="right">20%</td>
+</tr>
+<tr>
+<td>Risk-free Rate</td>
+<td align="right">4%</td>
+</tr>
+<tr>
+<td>Beta</td>
+<td align="right">1.5</td>
+</tr>
+</tbody></table></div>
+<p>我们之前学习过完整的市场模型：</p>
+<div class="math-source math-source--display">$$
+R_i&#x3D;R_f+\beta(R_m-R_f)+\alpha+\varepsilon
+$$</div>
+<p>现在假设策略没有 Alpha，并且暂时忽略随机扰动：</p>
+<div class="math-source math-source--display">$$
+\alpha&#x3D;0,\qquad\varepsilon&#x3D;0
+$$</div>
+<p>那么：</p>
+<div class="math-source math-source--display">$$
+R_i&#x3D;R_f+\beta(R_m-R_f)
+$$</div>
+<p>我们将这个基准收益率定义为：</p>
+<div class="math-source math-source--display">$$
+\boxed{R_{\text{benchmark}}&#x3D;R_f+\beta(R_m-R_f)}
+$$</div>
+<p>9.2 实际计算<br>首先计算市场超额收益率：</p>
+<div class="math-source math-source--display">$$
+R_m-R_f&#x3D;20\%-4\%&#x3D;16\%
+$$</div>
+<p>然后计算市场风险暴露带来的收益：</p>
+<div class="math-source math-source--display">$$
+\beta(R_m-R_f)&#x3D;1.5(16\%)&#x3D;24\%
+$$</div>
+<p>最后加上无风险收益：</p>
+<div class="math-source math-source--display">$$
+R_{\text{benchmark}}&#x3D;4\%+24\%&#x3D;28\%
+$$</div>
+<p>然而，策略实际赚了 30%。</p>
+<p>因此：</p>
+<div class="math-source math-source--display">$$
+\alpha+\varepsilon&#x3D;30\%-28\%&#x3D;2\%
+$$</div>
+<p>9.3 Alpha 与 Error 到底如何区分？</p>
+<p>假设我们观察到：</p>
+<div class="math-source math-source--display">$$
+\alpha+\varepsilon&#x3D;2\%
+$$</div>
+<div class="table-scroll" data-columns="4" style="--table-columns:4"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th align="right">True Alpha</th>
+<th align="right">Error</th>
+<th align="right">Observed Alpha + Error</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td align="right">2%</td>
+<td align="right">0%</td>
+<td align="right">2%</td>
+</tr>
+<tr>
+<td>B</td>
+<td align="right">5%</td>
+<td align="right">-3%</td>
+<td align="right">2%</td>
+</tr>
+<tr>
+<td>C</td>
+<td align="right">-3%</td>
+<td align="right">5%</td>
+<td align="right">2%</td>
+</tr>
+<tr>
+<td>D</td>
+<td align="right">0%</td>
+<td align="right">2%</td>
+<td align="right">2%</td>
+</tr>
+</tbody></table></div>
+<p>从数学角度来看，我们实际上只有一个方程，却有两个未知数。</p>
+<div class="math-source math-source--display">$$
+\underbrace{\alpha}_{Unknown}
++
+\underbrace{\varepsilon}_{Unknown}
+&#x3D;2\%
+$$</div>
+<p>所以有无穷多个解.</p>
+<p>9.4 如何估计alpha?</p>
+<p>假设一次不行 那就多次</p>
+<p>我们需要假设一段时间alpha 和 Beta 可以近似成 constant</p>
+<div class="math-source math-source--display">$$
+R_{i,t}&#x3D;R_{f,t}+\beta(R_{m,t}-R_{f,t})+\alpha+\varepsilon_t
+$$</div>
+<p>假设我们知道beta ,那么</p>
+<div class="math-source math-source--display">$$
+R_{f,t}+\beta(R_{m,t}-R_{f,t})&#x3D; R_{benchmarl,t}
+
+R_{i,t}&#x3D;R_{f,t}+\beta(R_{m,t}-R_{f,t})+\alpha+\varepsilon_t
+
+R_{i,t} - R_{benchmarl,t} &#x3D; \alpha+\varepsilon_t
+$$</div>
+<div class="table-scroll" data-columns="4" style="--table-columns:4"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th align="right">True Alpha</th>
+<th align="right">Error</th>
+<th align="right">Observed Excess</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">2%</td>
+<td align="right">+8%</td>
+<td align="right">10%</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">2%</td>
+<td align="right">-6%</td>
+<td align="right">-4%</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">2%</td>
+<td align="right">+3%</td>
+<td align="right">5%</td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">2%</td>
+<td align="right">-4%</td>
+<td align="right">-2%</td>
+</tr>
+<tr>
+<td>5</td>
+<td align="right">2%</td>
+<td align="right">-1%</td>
+<td align="right">1%</td>
+</tr>
+<tr>
+<td>Mean</td>
+<td align="right">2%</td>
+<td align="right">0%</td>
+<td align="right">2%</td>
+</tr>
+</tbody></table></div>
+<p>这里刚好抵消了 这些 error 但是现实的话不一定</p>
+<p>9.5 Alpha Estimator</p>
+<p>我们用一个新的数学符号：</p>
+<div class="math-source math-source--display">$$
+\hat{\alpha}
+$$
+</div>
+<p>这个符号读作 Alpha Hat。</p>
+<ul>
+<li><span class="math-source">$(\alpha)$</span>：真实 Alpha（True Alpha），未知参数。</li>
+<li><span class="math-source">$(\hat{\alpha})$</span>：估计 Alpha（Estimated Alpha），通过数据计算出来。</li>
+</ul>
+<div class="math-source math-source--display">$$
+\hat{\alpha}
+&#x3D;\frac{1}{T}\sum_{t&#x3D;1}^{T}(\alpha+\varepsilon_t)
+$$</div>
+<p>大数定理</p>
 <h2 id="L1-02-—-Edge（交易优势）"><a href="#L1-02-—-Edge（交易优势）" class="headerlink" title="L1.02 — Edge（交易优势）"></a>L1.02 — Edge（交易优势）</h2><h3 id="1-Definition（定义）"><a href="#1-Definition（定义）" class="headerlink" title="1. Definition（定义）"></a>1. Definition（定义）</h3><blockquote>
 <p><em>A trading edge is a repeatable statistical advantage that allows a trader or strategy to generate favorable expected outcomes after accounting for trading costs.</em></p>
 </blockquote>
@@ -918,7 +1107,7 @@ $$</div>
 <div class="math-source math-source--display">$$
 R_{\text{cum}}&#x3D;-20\%
 $$</div>
-<figure class="academic-figure"><img src="/blog/2026/12/03/Trade and quant/From Zero to Hero Quant and Trade/chart-line.png" alt="满仓交替盈亏（+60% &#x2F; -50%）10 次交易后的账户净值衰减曲线"><figcaption><span class="academic-fig-num">Fig. 2</span> — 满仓交替盈亏（+60% / -50%）10 次交易后的账户净值衰减曲线</figcaption></figure>
+<figure class="academic-figure"><img src="/blog/2026/12/03/Quant-Trading/From Zero to Hero Quant and Trade/chart-line.png" alt="满仓交替盈亏（+60% &#x2F; -50%）10 次交易后的账户净值衰减曲线"><figcaption><span class="academic-fig-num">Fig. 2</span> — 满仓交替盈亏（+60% / -50%）10 次交易后的账户净值衰减曲线</figcaption></figure>
 <blockquote>
 <p><strong>拥有正的 Edge，不代表采用任意仓位都能实现长期资本增长。</strong></p>
 </blockquote>
@@ -978,6 +1167,69 @@ CAGR&#x3D;(1+R_{\text{cum}})^{1&#x2F;T}-1
 $$</div>
 <p>CAGR 只依赖初始资本、最终资本和投资期限，无法描述中间的资本路径。 </p>
 <p>这种特性叫做 Path Independence（路径无关性）。</p>
+<p>L1.07 — 算术平均、几何平均与对数收益率</p>
+<ol>
+<li>Arithmetic Mean Return（算术平均收益率）</li>
+</ol>
+<div class="math-source math-source--display">$$
+\boxed{\bar r_A&#x3D;\frac{1}{N}\sum_{t&#x3D;1}^{N}r_t}
+$$</div>
+<p>算术平均收益率可以用于估计单期的 Expected Return，但不能直接衡量长期复利增长。</p>
+<ol start="2">
+<li>Geometric Mean Return（几何平均收益率）</li>
+</ol>
+<div class="math-source math-source--display">$$
+\boxed{\bar r_G&#x3D;
+\left[\prod_{t&#x3D;1}^{N}(1+r_t)\right]^{1&#x2F;N}-1}
+$$</div>
+<ol start="3">
+<li>Log Return（对数收益率）</li>
+</ol>
+<div class="math-source math-source--display">$$
+W_T&#x3D;W_0\prod_{t&#x3D;1}^{T}(1+r_t)
+$$</div>
+<p>但乘法过程在数学建模中有时不方便处理。</p>
+<p>因此，我们引入自然对数（Natural Logarithm）。</p>
+<div class="math-source math-source--display">$$
+W_T&#x3D;W_0(1+r_1)(1+r_2)\cdots(1+r_T)
+$$</div>
+<div class="math-source math-source--display">$$
+\frac{W_T}{W_0}
+&#x3D;(1+r_1)(1+r_2)\cdots(1+r_T)
+$$</div>
+<div class="math-source math-source--display">$$
+\ln\left(\frac{W_T}{W_0}\right)
+&#x3D;
+\ln\left[(1+r_1)(1+r_2)\cdots(1+r_T)\right]
+$$</div>
+<div class="math-source math-source--display">$$
+\boxed{
+\ln\left(\frac{W_T}{W_0}\right)
+&#x3D;\sum_{t&#x3D;1}^{T}\ln(1+r_t)
+}
+$$</div>
+<p>现在你会发现，右边的每一项都有相同的结构：</p>
+<div class="math-source math-source--display">$$
+\ln(1+r_t)
+$$</div>
+<p>为了方便数学建模，我们将这个表达式定义为一个新变量 <span class="math-source">\(\ell_t\)</span>，并称之为 Log Return。</p>
+<div class="math-source math-source--display">$$
+\boxed{\ell_t:&#x3D;\ln(1+r_t)}
+$$</div>
+<p>这里的 <span class="math-source">$(:&#x3D;)$</span> 表示「定义为」。</p>
+<p>所以原来的公式就变成：</p>
+<div class="math-source math-source--display">$$
+\ln\left(\frac{W_T}{W_0}\right)
+&#x3D;\sum_{t&#x3D;1}^{T}\underbrace{\ln(1+r_t)}_{\ell_t}
+$$</div>
+<p>最终得到：</p>
+<div class="math-source math-source--display">$$
+\boxed{
+\ln\left(\frac{W_T}{W_0}\right)
+&#x3D;\sum_{t&#x3D;1}^{T}\ell_t
+}
+$$
+</div>
 </div>
         
 
@@ -988,8 +1240,8 @@ $$</div>
   aria-labelledby="comments-heading"
   data-comments-provider="disqus"
   data-comments-shortname="ko-ho-tin-blog"
-  data-comments-url="https://b143kc47.github.io/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/"
-  data-comments-identifier="/2026/12/03/Trade and quant/From Zero to Hero Quant and Trade/"
+  data-comments-url="https://b143kc47.github.io/blog/2026/12/03/Quant-Trading/From%20Zero%20to%20Hero%20Quant%20and%20Trade/"
+  data-comments-identifier="/2026/12/03/Quant-Trading/From Zero to Hero Quant and Trade/"
   data-comments-title="From Zero to Hero Quant and Trade"
   data-comments-repo="B143KC47/blog"
   data-comments-issue-term="pathname"
@@ -1022,22 +1274,22 @@ $$</div>
               
                 
                 <li>
+                  <time datetime="2026-12-06T06:13:59.000Z">2026-12-06</time>
+                  <a href="/blog/2026/12/06/Paper-Learning/Foundations/The%20bitter%20lesson/">The Bitter Lesson</a>
+                  <span class="muted">Paper-Learning</span>
+                </li>
+              
+                
+                <li>
+                  <time datetime="2026-12-05T17:19:58.000Z">2026-12-06</time>
+                  <a href="/blog/2026/12/06/Paper-Learning/Foundations/Computing%20Machinery%20and%20Intelligence/">Computing Machinery and Intelligence</a>
+                  <span class="muted">Paper-Learning</span>
+                </li>
+              
+                
+                <li>
                   <time datetime="2026-11-26T13:56:35.000Z">2026-11-26</time>
                   <a href="/blog/2026/11/26/Leetcode/00-Foundations/01-%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%8C%83%E5%9B%B4%E5%8F%8D%E6%8E%A8/">01-时间复杂度与数据范围反推</a>
-                  <span class="muted">Leetcode</span>
-                </li>
-              
-                
-                <li>
-                  <time datetime="2026-11-26T13:45:16.000Z">2026-11-26</time>
-                  <a href="/blog/2026/11/26/Leetcode/learning-state/phase0-foundations/"></a>
-                  <span class="muted">Leetcode</span>
-                </li>
-              
-                
-                <li>
-                  <time datetime="2026-11-26T13:43:32.000Z">2026-11-26</time>
-                  <a href="/blog/2026/11/26/Leetcode/ROADMAP/">LeetCode 核心算法与代码基本功（服务 AI &amp; Quant 总路线）</a>
                   <span class="muted">Leetcode</span>
                 </li>
               
@@ -1053,8 +1305,10 @@ $$</div>
     <ul class="article-info-topics" aria-label="Year and topics">
       <li><a class="article-info-chip" href="/blog/archives/2026/">2026</a></li>
       
+        <li><a class="article-info-chip" href="/blog/series/">Course Note</a></li>
       
-        <li><a class="article-info-chip" href="/blog/categories/Trade-and-quant/">Trade and quant</a></li>
+      
+        <li><a class="article-info-chip" href="/blog/categories/Quant-Trading/">Quant-Trading</a></li>
       
     </ul>
     <div class="article-info-author">
@@ -1079,7 +1333,7 @@ $$</div>
   month        = dec,
   howpublished = {Lance Ko blog},
   note         = {ORCID: 0009-0002-7298-8196},
-  url          = {https://b143kc47.github.io/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/}
+  url          = {https://b143kc47.github.io/blog/2026/12/03/Quant-Trading/From%20Zero%20to%20Hero%20Quant%20and%20Trade/}
 }</code></pre>
         </div>
       </details>
@@ -1114,7 +1368,7 @@ $$</div>
     <script src="/blog/js/reading.js?v=reader-3"></script>
     <script src="/blog/js/main.js?v=20261119-3"></script>
     <script src="/blog/js/appearance.js?v=20261119-2"></script>
-    <script src="/blog/js/topics.js?v=20261009-1"></script>
+    <script src="/blog/js/topics.js?v=20261215-2"></script>
     <script src="/blog/js/outline.js?v=20261009-3"></script>
     <script src="/blog/js/article-share.js?v=20261009-2"></script>
     <script src="/blog/js/comments.js?v=20261119-5" defer></script>

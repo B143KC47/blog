@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/blog/css/article-footer.css?v=20261009-2">
   <link rel="stylesheet" href="/blog/css/article-hero.css?v=20261009-2">
   <link rel="stylesheet" href="/blog/css/polish.css?v=20261023-1">
-  <link rel="stylesheet" href="/blog/css/academic.css?v=20261119-3">
+  <link rel="stylesheet" href="/blog/css/academic.css?v=20261215-3">
   
   
   
@@ -37,7 +37,7 @@
 <meta property="og:description" content="Research notes by Lance Ko on LLM agents, AI security, quantitative alpha mining, continual learning, and mathematical foundations.">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://b143kc47.github.io/blog/github-avatar.png">
-<meta property="article:published_time" content="2026-11-18T17:30:36.172Z">
+<meta property="article:published_time" content="2026-12-14T04:22:58.250Z">
 <meta property="article:modified_time" content="2026-11-18T17:30:36.172Z">
 <meta property="article:author" content="Lance Ko">
 <meta property="article:tag" content="Lance Ko, KO Ho Tin, B143KC47, blog, LLM agents, alpha mining, continual learning, computer vision">
@@ -76,745 +76,489 @@
 
     <div class="page">
       
-<main id="main">
-  <header class="kp-masthead">
-    <div class="measure kp-measure">
-      <h1 class="kp-masthead-title">Series</h1>
-      <p class="kp-masthead-tagline">
-        Ordered multi-part tutorials and curated research streams across papers, courses, and empirical studies.
+<main id="main" class="series-shell">
+  <header class="series-hero">
+    <div class="series-container">
+      <div class="series-hero-row">
+        <h1 class="series-hero-title">Series</h1>
+        <span class="series-hero-count" data-series-status aria-live="polite">18 notes · 8 streams</span>
+      </div>
+      <p class="series-hero-lead">
+        Curated research streams across papers, systems, and foundations.
       </p>
+
       
-        <nav class="series-nav" aria-label="Jump to series">
+        <nav class="series-pills" aria-label="Filter by series">
+          <a class="series-pill is-active" href="#series-streams" data-series-filter="all" aria-current="true">
+            <span>All</span>
+            <span class="series-pill-count">18</span>
+          </a>
           
-            <a class="series-link" href="#series-paper-learning">Paper-Learning (4)</a>
+            <a class="series-pill" href="#series-paper-learning" data-series-filter="paper-learning">
+              <span>Paper-Learning</span>
+              <span class="series-pill-count">6</span>
+            </a>
           
-            <a class="series-link" href="#series-continual-learning">Continual-Learning (1)</a>
+            <a class="series-pill" href="#series-courses" data-series-filter="courses">
+              <span>Courses</span>
+              <span class="series-pill-count">2</span>
+            </a>
           
-            <a class="series-link" href="#series-zero-to-hero">Zero-to-Hero (1)</a>
+            <a class="series-pill" href="#series-quant-trading" data-series-filter="quant-trading">
+              <span>Quant-Trading</span>
+              <span class="series-pill-count">1</span>
+            </a>
           
-            <a class="series-link" href="#series-courses">Courses (1)</a>
+            <a class="series-pill" href="#series-zero-to-hero" data-series-filter="zero-to-hero">
+              <span>Zero-to-Hero</span>
+              <span class="series-pill-count">1</span>
+            </a>
           
-            <a class="series-link" href="#series-kaggle">Kaggle (4)</a>
+            <a class="series-pill" href="#series-continual-learning" data-series-filter="continual-learning">
+              <span>Continual-Learning</span>
+              <span class="series-pill-count">1</span>
+            </a>
           
-            <a class="series-link" href="#series-books">Books (1)</a>
+            <a class="series-pill" href="#series-kaggle" data-series-filter="kaggle">
+              <span>Kaggle</span>
+              <span class="series-pill-count">4</span>
+            </a>
           
-            <a class="series-link" href="#series-leetcode">Leetcode (3)</a>
+            <a class="series-pill" href="#series-leetcode" data-series-filter="leetcode">
+              <span>Leetcode</span>
+              <span class="series-pill-count">2</span>
+            </a>
           
-            <a class="series-link" href="#series-trade-and-quant">Trade and quant (1)</a>
-          
-            <a class="series-link" href="#series-university-course">University Course (1)</a>
+            <a class="series-pill" href="#series-books" data-series-filter="books">
+              <span>Books</span>
+              <span class="series-pill-count">1</span>
+            </a>
           
         </nav>
       
     </div>
   </header>
 
-  <div class="measure kp-measure kp-series-page">
-    
-      <section class="kp-series-group" aria-labelledby="sequences-heading">
-        <h2 class="kp-section-label" id="sequences-heading">Structured Learning Series</h2>
-        <div class="kp-seq-grid">
-          
-            <div class="kp-seq-card" id="seq-tabular-data-workflow">
-              <div class="kp-seq-head">
-                <h3 class="kp-seq-title">Tabular Data Workflow</h3>
-                <span class="kp-seq-count">2 parts</span>
-              </div>
-              <ol class="kp-seq-list">
-                
-                  <li>
-                    <span class="kp-seq-num">Part 1</span>
-                    <a class="kp-seq-link" href="/blog/2026/10/18/Kaggle/Data-Science-Workflow/Pandas/">Pandas</a>
-                    <time class="kp-seq-date" datetime="2026-10-18T09:58:09.000Z">2026-10-18</time>
-                  </li>
-                
-                  <li>
-                    <span class="kp-seq-num">Part 2</span>
-                    <a class="kp-seq-link" href="/blog/2026/10/18/Kaggle/Data-Science-Workflow/Data%20cleaning/">Data cleaning</a>
-                    <time class="kp-seq-date" datetime="2026-10-18T12:24:00.000Z">2026-10-18</time>
-                  </li>
-                
-              </ol>
-            </div>
-          
-            <div class="kp-seq-card" id="seq-mit-18-01-single-variable-calculus">
-              <div class="kp-seq-head">
-                <h3 class="kp-seq-title">MIT 18.01 Single Variable Calculus</h3>
-                <span class="kp-seq-count">Ongoing · Part 1</span>
-              </div>
-              <ol class="kp-seq-list">
-                
-                  <li>
-                    <span class="kp-seq-num">Part 1</span>
-                    <a class="kp-seq-link" href="/blog/2026/10/13/University%20Course/MIT-18.01-Calculus/Limits-and-Continuity/">MIT 18.01 Calculus: Limits, Continuity, and Derivatives</a>
-                    <time class="kp-seq-date" datetime="2026-10-13T09:45:55.000Z">2026-10-13</time>
-                  </li>
-                
-              </ol>
-            </div>
-          
-            <div class="kp-seq-card" id="seq-neural-networks-zero-to-hero">
-              <div class="kp-seq-head">
-                <h3 class="kp-seq-title">Neural Networks: Zero to Hero</h3>
-                <span class="kp-seq-count">Ongoing · Part 1</span>
-              </div>
-              <ol class="kp-seq-list">
-                
-                  <li>
-                    <span class="kp-seq-num">Part 1</span>
-                    <a class="kp-seq-link" href="/blog/2026/08/18/Zero-to-Hero/micrograd/">micrograd：从神经元到反向传播</a>
-                    <time class="kp-seq-date" datetime="2026-08-18T14:01:11.000Z">2026-08-18</time>
-                  </li>
-                
-              </ol>
-            </div>
-          
-        </div>
-      </section>
-    
-
-    
-      <section class="kp-series-topic" id="series-paper-learning">
-        <div class="kp-series-topic-head">
-          <div>
-            <h2 class="kp-series-topic-title">
+  <div class="series-container series-body">
+    <div class="series-streams" id="series-streams" data-series-streams>
+      
+        <section class="series-stream" id="series-paper-learning" data-series-stream="paper-learning" data-series-count="6">
+          <div class="series-stream-rail">
+            <h2 class="series-stream-title">
               <a href="/blog/categories/Paper-Learning/">Paper-Learning</a>
-              <span class="kp-series-topic-count">4</span>
+              <span class="series-stream-count">6</span>
             </h2>
             
-              <p class="kp-series-topic-desc">Paper critiques &amp; empirical analyses across Quant Alpha, Deep Learning, RL Agents, and Complex Systems.</p>
+              <p class="series-stream-desc">Paper critiques &amp; empirical analyses across Foundations, Quant Alpha, Deep Learning, RL Agents, and Complex Systems.</p>
             
           </div>
-        </div>
-        <ul class="kp-post-list kp-post-list--compact">
-          
-            
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-10-16T14:07:20.000Z">Oct 16, 2026</time>
-    
-      <span class="article-kind-badge">Paper Review</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Paper-Learning/">Paper-Learning</a>
-      
-    
-    <span class="kp-post-read">2 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/10/16/Paper-Learning/Complex-Systems/The%20First%20Law%20of%20Complexodynamics/">The First Law of Complexodynamics</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">热力学熵增与结构复杂度（Complexodynamics）：为什么封闭系统在低熵初态与最大熵平衡态之间会出现高复杂度中间结构。</p>
-  
-  
-    <p class="kp-post-ref">
-      <span class="kp-post-ref-arrow" aria-hidden="true">↳</span>
-      <span>The First Law of Complexodynamics</span>
-      
-        <span class="muted"> — Scott Aaronson · Sean Carroll Festschrift / Shtetl-Optimized · 2011</span>
-      
-      
-    </p>
-  
-</li>
 
-          
+          <ul class="series-ledger">
             
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-10-14T14:36:27.000Z">Oct 14, 2026</time>
-    
-      <span class="article-kind-badge">Paper Review</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Paper-Learning/">Paper-Learning</a>
-      
-    
-    <span class="kp-post-read">1 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/10/14/Paper-Learning/Deep-Learning/Deep%20Residual%20Learning%20for%20Image%20Recognition/">Deep Residual Learning for Image Recognition</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">ResNet 基础张量表示与二维卷积层（Conv2d）通道、卷积核、步长与填充的维度变换笔记。</p>
-  
-  
-    <p class="kp-post-ref">
-      <span class="kp-post-ref-arrow" aria-hidden="true">↳</span>
-      <span>Deep Residual Learning for Image Recognition</span>
-      
-        <span class="muted"> — Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun · CVPR · 2016</span>
-      
-      
-        <span class="kp-post-arxiv">arXiv:1512.03385</span>
-      
-    </p>
-  
-</li>
-
-          
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/12/06/Paper-Learning/Foundations/The%20bitter%20lesson/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">The Bitter Lesson</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-12-06T06:13:59.000Z">Dec 6, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">1. Introduction（简介） The Bitter Lesson 是强化学习先驱 Richard Sutton 于 2019 年 3 月 13 日发表的一篇极具影响力的 AI 研究文章。它总结了人工智能过去约 70 年的发展历史，并提出一个反复出现的经验：…</p>
+                  
+                </a>
+              </li>
             
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-10-09T13:51:53.000Z">Oct 9, 2026</time>
-    
-      <span class="article-kind-badge">Paper Review</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Paper-Learning/">Paper-Learning</a>
-      
-    
-    <span class="kp-post-read">2 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/10/09/Paper-Learning/RL-and-Agents/OpenAI%20Gym/">OpenAI Gym</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">OpenAI Gym 强化学习标准环境接口设计：回合制 POMDP 抽象、标准化 step 循环与在线/批量更新解耦。</p>
-  
-  
-    <p class="kp-post-ref">
-      <span class="kp-post-ref-arrow" aria-hidden="true">↳</span>
-      <span>OpenAI Gym</span>
-      
-        <span class="muted"> — Greg Brockman, Vicki Cheung, Ludwig Pettersson, Jonas Schneider, John Schulman, Jie Tang, Wojciech Zaremba · OpenAI Technical Report · 2016</span>
-      
-      
-        <span class="kp-post-arxiv">arXiv:1606.01540</span>
-      
-    </p>
-  
-</li>
-
-          
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/12/06/Paper-Learning/Foundations/Computing%20Machinery%20and%20Intelligence/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">Computing Machinery and Intelligence</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-12-05T17:19:58.000Z">Dec 6, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">《Computing Machinery and Intelligence》是 Alan Turing（艾伦·图灵）于 1950 年 10 月发表在哲学期刊 Mind 上的一篇奠基性论文 核心问题：如何定义智能？ 什么叫作思考（Thinking）？ 什么叫作理解（Understanding）？…</p>
+                  
+                </a>
+              </li>
             
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-08-16T16:19:02.000Z">Aug 17, 2026</time>
-    
-      <span class="article-kind-badge">Paper Review</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Paper-Learning/">Paper-Learning</a>
-      
-    
-    <span class="kp-post-read">4 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/08/17/Paper-Learning/Quant-Alpha/Alphabench/">AlphaBench: Formulaic Alpha Factor Mining with LLMs</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">论文笔记：AlphaBench —— 在公式化 Alpha 因子挖掘的完整工作流中，大语言模型适合扮演因子公式生成器、因子评审员与反馈搜索器的实证分析。</p>
-  
-  
-    <p class="kp-post-ref">
-      <span class="kp-post-ref-arrow" aria-hidden="true">↳</span>
-      <span>AlphaBench: Benchmarking Large Language Models in Formulaic Alpha Factor Mining</span>
-      
-        <span class="muted"> — Quantitative Finance &amp; LLM Benchmark · 2025</span>
-      
-      
-    </p>
-  
-</li>
-
-          
-        </ul>
-      </section>
-    
-      <section class="kp-series-topic" id="series-continual-learning">
-        <div class="kp-series-topic-head">
-          <div>
-            <h2 class="kp-series-topic-title">
-              <a href="/blog/categories/Continual-Learning/">Continual-Learning</a>
-              <span class="kp-series-topic-count">1</span>
-            </h2>
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/10/16/Paper-Learning/Complex-Systems/The%20First%20Law%20of%20Complexodynamics/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">The First Law of Complexodynamics</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-10-16T14:07:20.000Z">Oct 16, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">热力学熵增与结构复杂度（Complexodynamics）：为什么封闭系统在低熵初态与最大熵平衡态之间会出现高复杂度中间结构。</p>
+                  
+                </a>
+              </li>
             
-              <p class="kp-series-topic-desc">Sequential learning under bounded memory/compute, stability–plasticity trade-offs, and LLM adaptation.</p>
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/10/14/Paper-Learning/Deep-Learning/Deep%20Residual%20Learning%20for%20Image%20Recognition/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">Deep Residual Learning for Image Recognition</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-10-14T14:36:27.000Z">Oct 14, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">ResNet 基础张量表示与二维卷积层（Conv2d）通道、卷积核、步长与填充的维度变换笔记。</p>
+                  
+                </a>
+              </li>
             
-          </div>
-        </div>
-        <ul class="kp-post-list kp-post-list--compact">
-          
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/10/09/Paper-Learning/RL-and-Agents/OpenAI%20Gym/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">OpenAI Gym</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-10-09T13:51:53.000Z">Oct 9, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">OpenAI Gym 强化学习标准环境接口设计：回合制 POMDP 抽象、标准化 step 循环与在线/批量更新解耦。</p>
+                  
+                </a>
+              </li>
             
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-08-21T04:58:58.000Z">Aug 21, 2026</time>
-    
-      <span class="article-kind-badge">Survey</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Continual-Learning/">Continual-Learning</a>
-      
-    
-    <span class="kp-post-read">39 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/08/21/Continual-Learning/%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0/">持续学习</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">持续学习（Continual Learning）截至 2026 年的技术总体认知：为什么零遗忘不等于好的持续学习系统，评估需同时考虑新知识吸收、旧能力保持、前后向迁移与训练存储成本。</p>
-  
-  
-</li>
-
-          
-        </ul>
-      </section>
-    
-      <section class="kp-series-topic" id="series-zero-to-hero">
-        <div class="kp-series-topic-head">
-          <div>
-            <h2 class="kp-series-topic-title">
-              <a href="/blog/categories/Zero-to-Hero/">Zero-to-Hero</a>
-              <span class="kp-series-topic-count">1</span>
-            </h2>
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/08/17/Paper-Learning/Quant-Alpha/Alphabench/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">AlphaBench: Formulaic Alpha Factor Mining with LLMs</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-08-16T16:19:02.000Z">Aug 17, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">论文笔记：AlphaBench —— 在公式化 Alpha 因子挖掘的完整工作流中，大语言模型适合扮演因子公式生成器、因子评审员与反馈搜索器的实证分析。</p>
+                  
+                </a>
+              </li>
             
-              <p class="kp-series-topic-desc">Building neural networks, autograd engines, and language models from first principles.</p>
-            
-          </div>
-        </div>
-        <ul class="kp-post-list kp-post-list--compact">
-          
-            
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-08-18T14:01:11.000Z">Aug 18, 2026</time>
-    
-      <span class="article-kind-badge">Derivation</span>
-    
-    
+          </ul>
+        </section>
       
-        <a class="kp-post-series" href="/blog/categories/Zero-to-Hero/">Zero-to-Hero</a>
-      
-    
-    <span class="kp-post-read">12 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/08/18/Zero-to-Hero/micrograd/">micrograd：从神经元到反向传播</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">从零搭建 micrograd：神经元、权重、bias、激活函数（ReLU）与反向传播的直观解释，配可交互函数图像。</p>
-  
-  
-    <p class="kp-post-ref">
-      <span class="kp-post-ref-arrow" aria-hidden="true">↳</span>
-      <span>micrograd: A tiny scalar-valued autograd engine and neural net library</span>
-      
-        <span class="muted"> — Andrej Karpathy · Open-Source Reference Implementation · 2020</span>
-      
-      
-    </p>
-  
-</li>
-
-          
-        </ul>
-      </section>
-    
-      <section class="kp-series-topic" id="series-courses">
-        <div class="kp-series-topic-head">
-          <div>
-            <h2 class="kp-series-topic-title">
+        <section class="series-stream" id="series-courses" data-series-stream="courses" data-series-count="2">
+          <div class="series-stream-rail">
+            <h2 class="series-stream-title">
               <a href="/blog/categories/Courses/">Courses</a>
-              <span class="kp-series-topic-count">1</span>
+              <span class="series-stream-count">2</span>
             </h2>
             
-              <p class="kp-series-topic-desc">Structured lecture derivations in Calculus (MIT 18.01), Financial Mathematics, and Cognitive Science.</p>
+              <p class="series-stream-desc">University-level lecture derivations in Calculus (MIT 18.01), Linear Algebra (MIT 18.06), and Cognitive Science.</p>
             
           </div>
-        </div>
-        <ul class="kp-post-list kp-post-list--compact">
-          
-            
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-09-21T14:20:45.000Z">Sep 21, 2026</time>
-    
-      <span class="article-kind-badge">Survey</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Courses/">Courses</a>
-      
-    
-    <span class="kp-post-read">6 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/09/21/Courses/Cognitive-Science/Cognitive%20Science/">Cognitive Science</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">认知科学导论：六大交叉学科脉络、1956 认知革命、心理表征（Mental Representation）与计算心智假说。</p>
-  
-  
-    <p class="kp-post-ref">
-      <span class="kp-post-ref-arrow" aria-hidden="true">↳</span>
-      <span>Cognitive Science</span>
-      
-        <span class="muted"> — Paul Thagard · Stanford Encyclopedia of Philosophy · 2023</span>
-      
-      
-    </p>
-  
-</li>
 
-          
-        </ul>
-      </section>
-    
-      <section class="kp-series-topic" id="series-kaggle">
-        <div class="kp-series-topic-head">
-          <div>
-            <h2 class="kp-series-topic-title">
+          <ul class="series-ledger">
+            
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/10/13/Courses/MIT-18.01-Calculus/Limits-and-Continuity/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">MIT 18.01 Calculus: Limits, Continuity, and Derivatives</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-10-13T09:45:55.000Z">Oct 13, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">MIT 18.01 单变量微积分笔记：单侧极限、四类间断点分类、介值定理、导数定义、链式法则与隐函数求导。</p>
+                  
+                </a>
+              </li>
+            
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/09/21/Courses/Cognitive-Science/Cognitive%20Science/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">Cognitive Science</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-09-21T14:20:45.000Z">Sep 21, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">认知科学导论：六大交叉学科脉络、1956 认知革命、心理表征（Mental Representation）与计算心智假说。</p>
+                  
+                </a>
+              </li>
+            
+          </ul>
+        </section>
+      
+        <section class="series-stream" id="series-quant-trading" data-series-stream="quant-trading" data-series-count="1">
+          <div class="series-stream-rail">
+            <h2 class="series-stream-title">
+              <a href="/blog/categories/Quant-Trading/">Quant-Trading</a>
+              <span class="series-stream-count">1</span>
+            </h2>
+            
+              <p class="series-stream-desc">Quantitative trading intuition, alpha vs. beta decomposition, risk modeling, and systematic strategy design.</p>
+            
+          </div>
+
+          <ul class="series-ledger">
+            
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/12/03/Quant-Trading/From%20Zero%20to%20Hero%20Quant%20and%20Trade/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">From Zero to Hero Quant and Trade</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-12-03T10:25:41.000Z">Dec 3, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">L1.01 — Alpha 与 Beta 假设你开发了一个交易系统，运行一年后赚了 30% 。 你是一个优秀的量化研究员吗？ 不一定。 假设同一年： Object Annual Return Trading Strategy +30% Market Index +40%…</p>
+                  
+                </a>
+              </li>
+            
+          </ul>
+        </section>
+      
+        <section class="series-stream" id="series-zero-to-hero" data-series-stream="zero-to-hero" data-series-count="1">
+          <div class="series-stream-rail">
+            <h2 class="series-stream-title">
+              <a href="/blog/categories/Zero-to-Hero/">Zero-to-Hero</a>
+              <span class="series-stream-count">1</span>
+            </h2>
+            
+              <p class="series-stream-desc">Building neural networks, autograd engines, and language models from first principles.</p>
+            
+          </div>
+
+          <ul class="series-ledger">
+            
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/08/18/Zero-to-Hero/micrograd/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">micrograd：从神经元到反向传播</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-08-18T14:01:11.000Z">Aug 18, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">从零搭建 micrograd：神经元、权重、bias、激活函数（ReLU）与反向传播的直观解释，配可交互函数图像。</p>
+                  
+                </a>
+              </li>
+            
+          </ul>
+        </section>
+      
+        <section class="series-stream" id="series-continual-learning" data-series-stream="continual-learning" data-series-count="1">
+          <div class="series-stream-rail">
+            <h2 class="series-stream-title">
+              <a href="/blog/categories/Continual-Learning/">Continual-Learning</a>
+              <span class="series-stream-count">1</span>
+            </h2>
+            
+              <p class="series-stream-desc">Sequential learning under bounded memory/compute, stability–plasticity trade-offs, and LLM adaptation.</p>
+            
+          </div>
+
+          <ul class="series-ledger">
+            
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/08/21/Continual-Learning/%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">持续学习</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-08-21T04:58:58.000Z">Aug 21, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">持续学习（Continual Learning）截至 2026 年的技术总体认知：为什么零遗忘不等于好的持续学习系统，评估需同时考虑新知识吸收、旧能力保持、前后向迁移与训练存储成本。</p>
+                  
+                </a>
+              </li>
+            
+          </ul>
+        </section>
+      
+        <section class="series-stream" id="series-kaggle" data-series-stream="kaggle" data-series-count="4">
+          <div class="series-stream-rail">
+            <h2 class="series-stream-title">
               <a href="/blog/categories/Kaggle/">Kaggle</a>
-              <span class="kp-series-topic-count">4</span>
+              <span class="series-stream-count">4</span>
             </h2>
             
-              <p class="kp-series-topic-desc">Competition post-mortems, adversarial AI agent security evaluations, and tabular ML workflows.</p>
+              <p class="series-stream-desc">Competition post-mortems, adversarial AI agent security evaluations, and tabular ML workflows.</p>
             
           </div>
-        </div>
-        <ul class="kp-post-list kp-post-list--compact">
-          
-            
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-10-25T15:59:42.000Z">Oct 25, 2026</time>
-    
-      <span class="article-kind-badge">Empirical Study</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Kaggle/">Kaggle</a>
-      
-    
-    <span class="kp-post-read">17 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/10/25/Kaggle/AI%20Agent%20Security/">AI Agent Security</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">Kaggle AI Agent Security 多步骤工具攻击竞赛复盘：公开榜与私有榜护栏迁移风险、双轨组合吞吐量建模及与第一名 GCG 方案的对比反思。</p>
-  
-  
-    <p class="kp-post-ref">
-      <span class="kp-post-ref-arrow" aria-hidden="true">↳</span>
-      <span>AI Agent Security: Multi-Step Tool Attacks</span>
-      
-        <span class="muted"> — GPT-OSS 20B &amp; Gemma 4 26B Evaluation Sandbox · Kaggle Competition · 2026</span>
-      
-      
-    </p>
-  
-</li>
 
-          
+          <ul class="series-ledger">
             
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-10-18T12:24:00.000Z">Oct 18, 2026</time>
-    
-      <span class="article-kind-badge">Course Note</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Kaggle/">Kaggle</a>
-      
-    
-    <span class="kp-post-read">1 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/10/18/Kaggle/Data-Science-Workflow/Data%20cleaning/">Data cleaning</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">表格数据清洗基础：缺失值比例统计与缺失原因诊断流程。</p>
-  
-  
-</li>
-
-          
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/10/25/Kaggle/AI%20Agent%20Security/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">AI Agent Security</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-10-25T15:59:42.000Z">Oct 25, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">Kaggle AI Agent Security 多步骤工具攻击竞赛复盘：公开榜与私有榜护栏迁移风险、双轨组合吞吐量建模及与第一名 GCG 方案的对比反思。</p>
+                  
+                </a>
+              </li>
             
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-10-18T09:58:09.000Z">Oct 18, 2026</time>
-    
-      <span class="article-kind-badge">Course Note</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Kaggle/">Kaggle</a>
-      
-    
-    <span class="kp-post-read">4 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/10/18/Kaggle/Data-Science-Workflow/Pandas/">Pandas</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">Pandas 核心数据结构 DataFrame 与 Series：数据读取、条件索引、聚合分组、排序与缺失值重命名操作笔记。</p>
-  
-  
-</li>
-
-          
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/10/18/Kaggle/Data-Science-Workflow/Data%20cleaning/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">Data cleaning</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-10-18T12:24:00.000Z">Oct 18, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">表格数据清洗基础：缺失值比例统计与缺失原因诊断流程。</p>
+                  
+                </a>
+              </li>
             
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-10-05T17:41:22.000Z">Oct 6, 2026</time>
-    
-      <span class="article-kind-badge">Empirical Study</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Kaggle/">Kaggle</a>
-      
-    
-    <span class="kp-post-read">3 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/10/06/Kaggle/Predicting%20Student%20Health%20Risk/">Predicting Student Health Risk</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">类别极度不平衡下的学生健康风险预测：平衡准确率（Balanced Accuracy）评估指标分析与决策树规则归纳。</p>
-  
-  
-    <p class="kp-post-ref">
-      <span class="kp-post-ref-arrow" aria-hidden="true">↳</span>
-      <span>Predicting Student Health Risk (Playground Series S6E7)</span>
-      
-        <span class="muted"> — Kaggle Competition · 2026</span>
-      
-      
-    </p>
-  
-</li>
-
-          
-        </ul>
-      </section>
-    
-      <section class="kp-series-topic" id="series-books">
-        <div class="kp-series-topic-head">
-          <div>
-            <h2 class="kp-series-topic-title">
-              <a href="/blog/categories/Books/">Books</a>
-              <span class="kp-series-topic-count">1</span>
-            </h2>
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/10/18/Kaggle/Data-Science-Workflow/Pandas/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">Pandas</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-10-18T09:58:09.000Z">Oct 18, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">Pandas 核心数据结构 DataFrame 与 Series：数据读取、条件索引、聚合分组、排序与缺失值重命名操作笔记。</p>
+                  
+                </a>
+              </li>
             
-              <p class="kp-series-topic-desc">Monograph notes on causal inference, empirical research design, and statistical methodology.</p>
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/10/06/Kaggle/Predicting%20Student%20Health%20Risk/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">Predicting Student Health Risk</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-10-05T17:41:22.000Z">Oct 6, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">类别极度不平衡下的学生健康风险预测：平衡准确率（Balanced Accuracy）评估指标分析与决策树规则归纳。</p>
+                  
+                </a>
+              </li>
             
-          </div>
-        </div>
-        <ul class="kp-post-list kp-post-list--compact">
-          
-            
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-09-25T12:54:58.000Z">Sep 25, 2026</time>
-    
-      <span class="article-kind-badge">Book Note</span>
-    
-    
+          </ul>
+        </section>
       
-        <a class="kp-post-series" href="/blog/categories/Books/">Books</a>
-      
-    
-    <span class="kp-post-read">2 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/09/25/Books/The%20Effect/">The Effect</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">《The Effect》阅读笔记：如何提出清晰可回答的实证研究问题、定量观察局限与因果研究设计。</p>
-  
-  
-    <p class="kp-post-ref">
-      <span class="kp-post-ref-arrow" aria-hidden="true">↳</span>
-      <span>The Effect: An Introduction to Research Design and Causality</span>
-      
-        <span class="muted"> — Nick Huntington-Klein · Chapman &amp; Hall / CRC · 2022</span>
-      
-      
-    </p>
-  
-</li>
-
-          
-        </ul>
-      </section>
-    
-      <section class="kp-series-topic" id="series-leetcode">
-        <div class="kp-series-topic-head">
-          <div>
-            <h2 class="kp-series-topic-title">
+        <section class="series-stream" id="series-leetcode" data-series-stream="leetcode" data-series-count="2">
+          <div class="series-stream-rail">
+            <h2 class="series-stream-title">
               <a href="/blog/categories/Leetcode/">Leetcode</a>
-              <span class="kp-series-topic-count">3</span>
+              <span class="series-stream-count">2</span>
             </h2>
             
+              <p class="series-stream-desc">Algorithmic foundations, complexity bounds, and Python problem-solving patterns for AI &amp; quant engineering.</p>
+            
           </div>
-        </div>
-        <ul class="kp-post-list kp-post-list--compact">
-          
-            
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-11-26T13:56:35.000Z">Nov 26, 2026</time>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Leetcode/">Leetcode</a>
-      
-    
-    <span class="kp-post-read">1 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/11/26/Leetcode/00-Foundations/01-%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%8C%83%E5%9B%B4%E5%8F%8D%E6%8E%A8/">01-时间复杂度与数据范围反推</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">What: 时间复杂度 Big-O 只看增长最快的主导项 Big-O Notation: 就是当输入n 趋向无限时候， 计算量增长的曲线 由于 $\lim_{n\rightarrow \infty}O(n)$ 所以基本只需要看 n次方最大那个 然后可以抛弃小次方的n 也就是 O(n^2 + n + 100) &amp;#x3D; O(n^2) 并且以及需要扔掉主导项前面的常数 O(3n^2) 也就是 O(n^2) 然后对于…</p>
-  
-  
-</li>
 
-          
+          <ul class="series-ledger">
             
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-11-26T13:45:16.000Z">Nov 26, 2026</time>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Leetcode/">Leetcode</a>
-      
-    
-    <span class="kp-post-read">1 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/11/26/Leetcode/learning-state/phase0-foundations/">Untitled</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">Active Checkpoint Chunk 1 (时间复杂度与数据范围反推法) · Stage 2 (Own-Logic Note) · 已创建空笔记 00-Foundations/01-时间复杂度与数据范围反推.md · Next: 等待学习者写完自己的笔记并回答 30 秒小确认题，随后做费曼逻辑审校 Mastery &amp; Spaced Review Queue # Chunk Mastery (0-5)…</p>
-  
-  
-</li>
-
-          
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/11/26/Leetcode/00-Foundations/01-%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%8C%83%E5%9B%B4%E5%8F%8D%E6%8E%A8/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">01-时间复杂度与数据范围反推</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-11-26T13:56:35.000Z">Nov 26, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">What: 时间复杂度 Big-O 只看增长最快的主导项 Big-O Notation: 就是当输入n 趋向无限时候， 计算量增长的曲线 由于 $\lim_{n\rightarrow \infty}O(n)$ 所以基本只需要看 n次方最大那个 然后可以抛弃小次方的n 也就是 O(n^2 + n +…</p>
+                  
+                </a>
+              </li>
             
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-11-26T13:43:32.000Z">Nov 26, 2026</time>
-    
-    
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/11/26/Leetcode/ROADMAP/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">LeetCode 核心算法与代码基本功（服务 AI &amp; Quant 总路线）</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-11-26T13:43:32.000Z">Nov 26, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">战略定位变更（基于 MASTER-ROADMAP.md 第一性原则审计） ： 已放弃目标 ：不再追求 LeetCode 周赛 AK / Guardian 2200+，也不设死板的“必须刷满 150–180 题”配额。 真实定位 ：占每周 3 小时编程基本功里的 ~2 小时/周 （其余 1 小时用于…</p>
+                  
+                </a>
+              </li>
+            
+          </ul>
+        </section>
       
-        <a class="kp-post-series" href="/blog/categories/Leetcode/">Leetcode</a>
-      
-    
-    <span class="kp-post-read">2 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/11/26/Leetcode/ROADMAP/">LeetCode 核心算法与代码基本功（服务 AI &amp; Quant 总路线）</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">战略定位变更（基于 MASTER-ROADMAP.md 第一性原则审计） ： 已放弃目标 ：不再追求 LeetCode 周赛 AK &amp;#x2F; Guardian 2200+，也不设死板的“必须刷满 150–180 题”配额。 真实定位 ：占每周 3 小时编程基本功里的 ~2 小时&amp;#x2F;周 （其余 1 小时用于 NumPy 数值精度、单元测试与可复现工程），目标是用最小时间建立…</p>
-  
-  
-</li>
-
-          
-        </ul>
-      </section>
-    
-      <section class="kp-series-topic" id="series-trade-and-quant">
-        <div class="kp-series-topic-head">
-          <div>
-            <h2 class="kp-series-topic-title">
-              <a href="/blog/categories/Trade-and-quant/">Trade and quant</a>
-              <span class="kp-series-topic-count">1</span>
+        <section class="series-stream" id="series-books" data-series-stream="books" data-series-count="1">
+          <div class="series-stream-rail">
+            <h2 class="series-stream-title">
+              <a href="/blog/categories/Books/">Books</a>
+              <span class="series-stream-count">1</span>
             </h2>
             
-          </div>
-        </div>
-        <ul class="kp-post-list kp-post-list--compact">
-          
-            
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-12-03T10:25:41.000Z">Dec 3, 2026</time>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/Trade-and-quant/">Trade and quant</a>
-      
-    
-    <span class="kp-post-read">10 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/">From Zero to Hero Quant and Trade</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">L1.01 — Alpha 与 Beta 假设你开发了一个交易系统，运行一年后赚了 30% 。 你是一个优秀的量化研究员吗？ 不一定。 假设同一年： Object Annual Return Trading Strategy +30% Market Index +40% 你虽然赚钱了，但并不意味着你的策略拥有真正的交易优势。 反过来，假设市场下跌了 30% ，而你的策略只亏损了 5%…</p>
-  
-  
-</li>
-
-          
-        </ul>
-      </section>
-    
-      <section class="kp-series-topic" id="series-university-course">
-        <div class="kp-series-topic-head">
-          <div>
-            <h2 class="kp-series-topic-title">
-              <a href="/blog/categories/University-Course/">University Course</a>
-              <span class="kp-series-topic-count">1</span>
-            </h2>
+              <p class="series-stream-desc">Monograph notes on causal inference, empirical research design, and statistical methodology.</p>
             
           </div>
-        </div>
-        <ul class="kp-post-list kp-post-list--compact">
-          
-            
-<li class="kp-post-item">
-  <div class="kp-post-meta">
-    <time class="kp-post-date" datetime="2026-10-13T09:45:55.000Z">Oct 13, 2026</time>
-    
-      <span class="article-kind-badge">Course Note</span>
-    
-    
-      
-        <a class="kp-post-series" href="/blog/categories/University-Course/">University Course</a>
-      
-    
-    <span class="kp-post-read">9 min read</span>
-  </div>
-  <h2 class="kp-post-title">
-    <a class="kp-post-link" href="/blog/2026/10/13/University%20Course/MIT-18.01-Calculus/Limits-and-Continuity/">MIT 18.01 Calculus: Limits, Continuity, and Derivatives</a>
-  </h2>
-  
-    <p class="kp-post-excerpt">MIT 18.01 单变量微积分笔记：单侧极限、四类间断点分类、介值定理、导数定义、链式法则与隐函数求导。</p>
-  
-  
-    <p class="kp-post-ref">
-      <span class="kp-post-ref-arrow" aria-hidden="true">↳</span>
-      <span>18.01 Single Variable Calculus</span>
-      
-        <span class="muted"> — David Jerison · MIT OpenCourseWare · 2020</span>
-      
-      
-    </p>
-  
-</li>
 
-          
-        </ul>
-      </section>
-    
+          <ul class="series-ledger">
+            
+              
+              <li class="series-entry">
+                <a class="series-entry-link" href="/blog/2026/09/25/Books/The%20Effect/">
+                  <div class="series-entry-row">
+                    <span class="series-entry-title">The Effect</span>
+                    <span class="series-entry-meta">
+                      <time datetime="2026-09-25T12:54:58.000Z">Sep 25, 2026</time>
+                      <span class="series-entry-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                  
+                    <p class="series-entry-excerpt">《The Effect》阅读笔记：如何提出清晰可回答的实证研究问题、定量观察局限与因果研究设计。</p>
+                  
+                </a>
+              </li>
+            
+          </ul>
+        </section>
+      
+    </div>
   </div>
 </main>
 
@@ -840,7 +584,7 @@
     <script src="/blog/js/reading.js?v=reader-3"></script>
     <script src="/blog/js/main.js?v=20261119-3"></script>
     <script src="/blog/js/appearance.js?v=20261119-2"></script>
-    <script src="/blog/js/topics.js?v=20261009-1"></script>
+    <script src="/blog/js/topics.js?v=20261215-2"></script>
     <script src="/blog/js/outline.js?v=20261009-3"></script>
     <script src="/blog/js/article-share.js?v=20261009-2"></script>
     <script src="/blog/js/comments.js?v=20261119-5" defer></script>

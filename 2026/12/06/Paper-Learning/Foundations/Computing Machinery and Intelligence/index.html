@@ -3,13 +3,13 @@
   <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Lance Ko blog</title>
+  <title>Computing Machinery and Intelligence · Lance Ko blog</title>
   <meta name="description" content="Research notes by Lance Ko on LLM agents, AI security, quantitative alpha mining, continual learning, and mathematical foundations.">
   <meta name="author" content="Lance Ko">
   <meta name="theme-color" content="#fdfdfd">
   <meta name="color-scheme" content="light dark">
   <script>try { const choice = localStorage.getItem('blackcat-theme-v2'); document.documentElement.dataset.theme = (choice === 'dark' || choice === 'light') ? choice : 'light'; } catch (_) { document.documentElement.dataset.theme = 'light'; }</script>
-  <link rel="canonical" href="https://b143kc47.github.io/blog/2026/11/26/Leetcode/learning-state/phase0-foundations/index.html">
+  <link rel="canonical" href="https://b143kc47.github.io/blog/2026/12/06/Paper-Learning/Foundations/Computing%20Machinery%20and%20Intelligence/index.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
@@ -22,23 +22,31 @@
   <link rel="stylesheet" href="/blog/css/article-footer.css?v=20261009-2">
   <link rel="stylesheet" href="/blog/css/article-hero.css?v=20261009-2">
   <link rel="stylesheet" href="/blog/css/polish.css?v=20261023-1">
-  <link rel="stylesheet" href="/blog/css/academic.css?v=20261119-3">
+  <link rel="stylesheet" href="/blog/css/academic.css?v=20261215-3">
   
   
+  
+    <meta name="citation_title" content="Computing Machinery and Intelligence">
+    <meta name="citation_author" content="Ko, Lance">
+    <meta name="citation_author_orcid" content="0009-0002-7298-8196">
+    <meta name="citation_publication_date" content="2026/12/06">
+    <meta name="citation_journal_title" content="Lance Ko blog">
+    <meta name="citation_public_url" content="https://b143kc47.github.io/blog/2026/12/06/Paper-Learning/Foundations/Computing%20Machinery%20and%20Intelligence/">
+    
   
   
   <link rel="icon" href="/blog/github-avatar.png?v=20261119">
   <link rel="apple-touch-icon" href="/blog/github-avatar.png?v=20261119">
-  <meta name="description" content="Learning State — Phase 0 算法刷题地基 (Python)Active Checkpoint Chunk 1 (时间复杂度与数据范围反推法) · Stage 2 (Own-Logic Note) · 已创建空笔记 00-Foundations&#x2F;01-时间复杂度与数据范围反推.md · Next: 等待学习者写完自己的笔记并回答 30 秒小确认题，随后做费曼逻辑审校  Mast">
+  <meta name="description" content="Computing Machinery and Intelligence（计算机器与智能）《Computing Machinery and Intelligence》是 Alan Turing（艾伦·图灵）于 1950 年 10 月发表在哲学期刊 Mind 上的一篇奠基性论文 核心问题：如何定义智能？ 什么叫作思考（Thinking）？ 什么叫作理解（Understanding）？ 什么叫作智能（">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Lance Ko blog">
-<meta property="og:url" content="https://b143kc47.github.io/blog/2026/11/26/Leetcode/learning-state/phase0-foundations/index.html">
+<meta property="og:title" content="Computing Machinery and Intelligence">
+<meta property="og:url" content="https://b143kc47.github.io/blog/2026/12/06/Paper-Learning/Foundations/Computing%20Machinery%20and%20Intelligence/index.html">
 <meta property="og:site_name" content="Lance Ko blog">
-<meta property="og:description" content="Learning State — Phase 0 算法刷题地基 (Python)Active Checkpoint Chunk 1 (时间复杂度与数据范围反推法) · Stage 2 (Own-Logic Note) · 已创建空笔记 00-Foundations&#x2F;01-时间复杂度与数据范围反推.md · Next: 等待学习者写完自己的笔记并回答 30 秒小确认题，随后做费曼逻辑审校  Mast">
+<meta property="og:description" content="Computing Machinery and Intelligence（计算机器与智能）《Computing Machinery and Intelligence》是 Alan Turing（艾伦·图灵）于 1950 年 10 月发表在哲学期刊 Mind 上的一篇奠基性论文 核心问题：如何定义智能？ 什么叫作思考（Thinking）？ 什么叫作理解（Understanding）？ 什么叫作智能（">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://b143kc47.github.io/blog/github-avatar.png">
-<meta property="article:published_time" content="2026-11-26T13:45:16.000Z">
-<meta property="article:modified_time" content="2026-11-25T16:00:00.000Z">
+<meta property="article:published_time" content="2026-12-05T17:19:58.000Z">
+<meta property="article:modified_time" content="2026-12-14T19:29:19.770Z">
 <meta property="article:author" content="Lance Ko">
 <meta property="article:tag" content="Lance Ko, KO Ho Tin, B143KC47, blog, LLM agents, alpha mining, continual learning, computer vision">
 <meta name="twitter:card" content="summary">
@@ -84,15 +92,18 @@
     
 <header class="post-hero article-hero kp-post-hero">
   <div class="post-head kp-post-header">
-    <h1 class="post-title">Untitled</h1>
+    <h1 class="post-title">Computing Machinery and Intelligence</h1>
     <div class="kp-article-meta">
-      <time datetime="2026-11-26T13:45:16.000Z">Nov 26, 2026</time>
+      <time datetime="2026-12-05T17:19:58.000Z">Dec 6, 2026</time>
       
         <span aria-hidden="true">·</span>
         
-          <a href="/blog/categories/Leetcode/">Leetcode</a>
+          <a href="/blog/categories/Paper-Learning/">Paper-Learning</a>
         
       
+      
+        <span aria-hidden="true">·</span>
+        <span class="article-kind-badge">Paper Review</span>
       
       
       <span aria-hidden="true">·</span>
@@ -113,88 +124,31 @@
 </header>
 
 
-    <div class="post-reading-layout has-outline">
-      
-        <aside class="article-outline" aria-label="目录">
-          <div class="outline-panel">
-            <div class="outline-controls">
-              <button type="button" class="outline-close" aria-label="关闭目录" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
-            </div>
-            <nav aria-label="目录">
-              <ul>
-                
-                  <li><a href="#Active-Checkpoint">Active Checkpoint</a></li>
-                
-                  <li><a href="#Mastery-Spaced-Review-Queue">Mastery &amp; Spaced Review Queue</a></li>
-                
-                  <li><a href="#Mistake-Pitfall-Log-Recent">Mistake &amp; Pitfall Log (Recent)</a></li>
-                
-              </ul>
-            </nav>
-          </div>
-        </aside>
+    <div class="post-reading-layout">
       
       <div class="post-reading-content">
         
-          <div class="outline-mobile-bar" hidden><button type="button" class="outline-toggle" aria-label="打开目录" aria-haspopup="dialog" aria-controls="article-outline-dialog" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h1M3 10h1M3 15h1"/></svg><span>Contents</span></button></div>
         
-        
+<aside class="paper-meta-card" aria-label="Target publication metadata">
+  <p class="source-kicker">[ Target Paper ]</p>
+  <p class="paper-meta-title">
+    
+      Computing Machinery and Intelligence
+    
+  </p>
+  
+    <p class="source-meta">Alan M. Turing · Mind · 1950</p>
+  
+  
+</aside>
 
-        <div class="prose"><h2 id="Active-Checkpoint"><a href="#Active-Checkpoint" class="headerlink" title="Active Checkpoint"></a>Active Checkpoint</h2><ul>
-<li><code>Chunk 1 (时间复杂度与数据范围反推法)</code> · <code>Stage 2 (Own-Logic Note)</code> · <code>已创建空笔记 00-Foundations/01-时间复杂度与数据范围反推.md</code> · <code>Next: 等待学习者写完自己的笔记并回答 30 秒小确认题，随后做费曼逻辑审校</code></li>
-</ul>
-<h2 id="Mastery-Spaced-Review-Queue"><a href="#Mastery-Spaced-Review-Queue" class="headerlink" title="Mastery &amp; Spaced Review Queue"></a>Mastery &amp; Spaced Review Queue</h2><div class="table-scroll" data-columns="7" style="--table-columns:7"><table>
-<thead>
-<tr>
-<th align="left">#</th>
-<th align="left">Chunk</th>
-<th align="center">Mastery (0-5)</th>
-<th align="center">Last Practiced</th>
-<th align="center">Next Review</th>
-<th align="left">Struggle Tags</th>
-<th align="left">Own Note</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">1</td>
-<td align="left">时间复杂度与数据范围反推法</td>
-<td align="center">0</td>
-<td align="center">-</td>
-<td align="center">-</td>
-<td align="left">-</td>
-<td align="left"><code>00-Foundations/01-时间复杂度与数据范围反推.md</code></td>
-</tr>
-<tr>
-<td align="left">2</td>
-<td align="left">空间复杂度与时空权衡</td>
-<td align="center">0</td>
-<td align="center">-</td>
-<td align="center">-</td>
-<td align="left">-</td>
-<td align="left">-</td>
-</tr>
-<tr>
-<td align="left">3</td>
-<td align="left">Python 刷题容器的真实代价</td>
-<td align="center">0</td>
-<td align="center">-</td>
-<td align="center">-</td>
-<td align="left">-</td>
-<td align="left">-</td>
-</tr>
-<tr>
-<td align="left">4</td>
-<td align="left">循环不变量（Loop Invariant）初体验</td>
-<td align="center">0</td>
-<td align="center">-</td>
-<td align="center">-</td>
-<td align="left">-</td>
-<td align="left">-</td>
-</tr>
-</tbody></table></div>
-<h2 id="Mistake-Pitfall-Log-Recent"><a href="#Mistake-Pitfall-Log-Recent" class="headerlink" title="Mistake &amp; Pitfall Log (Recent)"></a>Mistake &amp; Pitfall Log (Recent)</h2><ul>
-<li>（尚无记录）</li>
-</ul>
+
+        <div class="prose"><p>《Computing Machinery and Intelligence》是 Alan Turing（艾伦·图灵）于 1950 年 10 月发表在哲学期刊 Mind 上的一篇奠基性论文</p>
+<p>核心问题：如何定义智能？</p>
+<p>什么叫作思考（Thinking）？</p>
+<p>什么叫作理解（Understanding）？</p>
+<p>什么叫作智能（Intelligence）？</p>
+<p>机器是否必须具备意识（Consciousness）才算智能？</p>
 </div>
         
 
@@ -205,9 +159,9 @@
   aria-labelledby="comments-heading"
   data-comments-provider="disqus"
   data-comments-shortname="ko-ho-tin-blog"
-  data-comments-url="https://b143kc47.github.io/blog/2026/11/26/Leetcode/learning-state/phase0-foundations/"
-  data-comments-identifier="/2026/11/26/Leetcode/learning-state/phase0-foundations/"
-  data-comments-title=""
+  data-comments-url="https://b143kc47.github.io/blog/2026/12/06/Paper-Learning/Foundations/Computing%20Machinery%20and%20Intelligence/"
+  data-comments-identifier="/2026/12/06/Paper-Learning/Foundations/Computing Machinery and Intelligence/"
+  data-comments-title="Computing Machinery and Intelligence"
   data-comments-repo="B143KC47/blog"
   data-comments-issue-term="pathname"
   data-comments-label="comment"
@@ -239,23 +193,23 @@
               
                 
                 <li>
-                  <time datetime="2026-11-26T13:56:35.000Z">2026-11-26</time>
-                  <a href="/blog/2026/11/26/Leetcode/00-Foundations/01-%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%8C%83%E5%9B%B4%E5%8F%8D%E6%8E%A8/">01-时间复杂度与数据范围反推</a>
-                  <span class="muted">Leetcode</span>
+                  <time datetime="2026-12-06T06:13:59.000Z">2026-12-06</time>
+                  <a href="/blog/2026/12/06/Paper-Learning/Foundations/The%20bitter%20lesson/">The Bitter Lesson</a>
+                  <span class="muted">Paper-Learning</span>
                 </li>
               
                 
                 <li>
-                  <time datetime="2026-11-26T13:43:32.000Z">2026-11-26</time>
-                  <a href="/blog/2026/11/26/Leetcode/ROADMAP/">LeetCode 核心算法与代码基本功（服务 AI &amp; Quant 总路线）</a>
-                  <span class="muted">Leetcode</span>
+                  <time datetime="2026-10-16T14:07:20.000Z">2026-10-16</time>
+                  <a href="/blog/2026/10/16/Paper-Learning/Complex-Systems/The%20First%20Law%20of%20Complexodynamics/">The First Law of Complexodynamics</a>
+                  <span class="muted">Paper-Learning</span>
                 </li>
               
                 
                 <li>
-                  <time datetime="2026-12-03T10:25:41.000Z">2026-12-03</time>
-                  <a href="/blog/2026/12/03/Trade%20and%20quant/From%20Zero%20to%20Hero%20Quant%20and%20Trade/">From Zero to Hero Quant and Trade</a>
-                  <span class="muted">Trade and quant</span>
+                  <time datetime="2026-10-14T14:36:27.000Z">2026-10-14</time>
+                  <a href="/blog/2026/10/14/Paper-Learning/Deep-Learning/Deep%20Residual%20Learning%20for%20Image%20Recognition/">Deep Residual Learning for Image Recognition</a>
+                  <span class="muted">Paper-Learning</span>
                 </li>
               
             </ul>
@@ -270,8 +224,10 @@
     <ul class="article-info-topics" aria-label="Year and topics">
       <li><a class="article-info-chip" href="/blog/archives/2026/">2026</a></li>
       
+        <li><a class="article-info-chip" href="/blog/series/">Paper Review</a></li>
       
-        <li><a class="article-info-chip" href="/blog/categories/Leetcode/">Leetcode</a></li>
+      
+        <li><a class="article-info-chip" href="/blog/categories/Paper-Learning/">Paper-Learning</a></li>
       
     </ul>
     <div class="article-info-author">
@@ -289,14 +245,14 @@
       <details class="fold article-cite-fold">
         <summary>Cite this note (BibTeX)</summary>
         <div class="fold-body">
-          <pre class="literal-block literal-block--code"><code>@misc{ko2026untitled,
+          <pre class="literal-block literal-block--code"><code>@misc{ko2026computing,
   author       = {Ko, Lance},
-  title        = {{Untitled}},
+  title        = {{Computing Machinery and Intelligence}},
   year         = {2026},
-  month        = nov,
+  month        = dec,
   howpublished = {Lance Ko blog},
   note         = {ORCID: 0009-0002-7298-8196},
-  url          = {https://b143kc47.github.io/blog/2026/11/26/Leetcode/learning-state/phase0-foundations/}
+  url          = {https://b143kc47.github.io/blog/2026/12/06/Paper-Learning/Foundations/Computing%20Machinery%20and%20Intelligence/}
 }</code></pre>
         </div>
       </details>
@@ -331,7 +287,7 @@
     <script src="/blog/js/reading.js?v=reader-3"></script>
     <script src="/blog/js/main.js?v=20261119-3"></script>
     <script src="/blog/js/appearance.js?v=20261119-2"></script>
-    <script src="/blog/js/topics.js?v=20261009-1"></script>
+    <script src="/blog/js/topics.js?v=20261215-2"></script>
     <script src="/blog/js/outline.js?v=20261009-3"></script>
     <script src="/blog/js/article-share.js?v=20261009-2"></script>
     <script src="/blog/js/comments.js?v=20261119-5" defer></script>
